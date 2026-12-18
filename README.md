@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🇵🇰 Sarkari Rehnuma | سرکاری رہنما
+# Sarkari Rehnuma | سرکاری رہنما
 
 ### Your government paperwork, explained in your own language.
 
@@ -12,13 +12,13 @@ Ask in **Urdu**, **Roman Urdu** or **English** and get the documents, steps, off
 ![Languages](https://img.shields.io/badge/Languages-اردو%20%7C%20Roman%20Urdu%20%7C%20English-0b5d3b)
 ![Track](https://img.shields.io/badge/Hackathon%20Track-GovTech-f0b429)
 
-[Live demo](#-live-demo) · [Quick start](#-quick-start) · [How it works](#-how-it-works) · [Deploy](#-deployment) · [API](#-api-reference) · [Roadmap](#-roadmap)
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Deploy](#deployment) · [API](#api-reference) · [Roadmap](#roadmap)
 
 </div>
 
 ---
 
-## 📌 The problem
+## The problem
 
 Getting a CNIC, B-Form, domicile or birth certificate in Pakistan should be routine. For many people it is not:
 
@@ -27,7 +27,7 @@ Getting a CNIC, B-Form, domicile or birth certificate in Pakistan should be rout
 - Many pay **agents or middlemen** just to find out what is required.
 - The people hurt most are **first-time applicants, elderly citizens, low-literacy families, and residents of smaller towns**.
 
-## 💡 Our solution
+## Our solution
 
 **Sarkari Rehnuma** is an AI assistant that talks to citizens the way they talk.
 
@@ -40,21 +40,21 @@ If it does not have a verified answer, it says so instead of guessing:
 > *"I'm not sure, please confirm with the office."*
 > *مجھے یقین نہیں، براہِ کرم دفتر سے تصدیق کر لیں۔*
 
-## ✨ Features
+## Features
 
-| | Feature | Why it matters |
-|---|---|---|
-| 🗣️ | **Urdu, Roman Urdu and English input** | People type the way they speak, including common misspellings like "domical" or "shanakhti card". |
-| 🔒 | **Answers only from a curated knowledge base** | Nothing is generated, so nothing can be invented: no fake documents, no made-up fees. |
-| 🙋 | **Honest "I'm not sure" fallback** | Unknown or ambiguous questions are never guessed. The user is pointed to the office. |
-| 🔗 | **Source links on every answer** | Citizens and reviewers can check where the information came from. |
-| 🏷️ | **Verified / not-yet-verified badge** | The app is upfront about how fresh each entry is. |
-| ✅ | **Interactive document checklist** | Citizens tick off what they have ready before leaving home. |
-| ⚠️ | **Common mistakes highlighted** | Targets the exact reasons people get turned away. |
-| 📱 | **Mobile-first, accessible UI** | Large tap targets, keyboard focus, dark mode, reduced-motion support, right-to-left Urdu with a Nastaliq font. |
-| 🧠 | **Optional Claude routing** | With an API key, Claude helps match messy questions to the right entry. It only returns an ID and never writes the answer. |
+| Feature | Why it matters |
+|---|---|
+| **Urdu, Roman Urdu and English input** | People type the way they speak, including common misspellings like "domical" or "shanakhti card". |
+| **Answers only from a curated knowledge base** | Nothing is generated, so nothing can be invented: no fake documents, no made-up fees. |
+| **Honest "I'm not sure" fallback** | Unknown or ambiguous questions are never guessed. The user is pointed to the office. |
+| **Source links on every answer** | Citizens and reviewers can check where the information came from. |
+| **Verified / not-yet-verified badge** | The app is upfront about how fresh each entry is. |
+| **Interactive document checklist** | Citizens tick off what they have ready before leaving home. |
+| **Common mistakes highlighted** | Targets the exact reasons people get turned away. |
+| **Mobile-first, accessible UI** | Large tap targets, keyboard focus, dark mode, reduced-motion support, right-to-left Urdu with a Nastaliq font. |
+| **Optional Claude routing** | With an API key, Claude helps match messy questions to the right entry. It only returns an ID and never writes the answer. |
 
-## 🧭 How it works
+## How it works
 
 ```mermaid
 flowchart TD
@@ -71,7 +71,7 @@ flowchart TD
 
 **The key design decision:** the language model is used (optionally) as a *router*, not a *writer*. The text a citizen reads always comes word for word from a human-reviewed JSON file. That is what makes the answers trustworthy enough for government services.
 
-## 🗂️ Services covered
+## Services covered
 
 | Service | Office |
 |---|---|
@@ -80,9 +80,9 @@ flowchart TD
 | Domicile certificate | District administration (Deputy Commissioner office) |
 | Birth certificate | Union Council / local government |
 
-> ⚠️ **Knowledge base status:** the current entries are a **draft** and show a "Not yet verified" badge. Each entry must be checked against its official source before real-world use. See [Verifying the knowledge base](#-verifying-the-knowledge-base).
+> **Note on the knowledge base:** the current entries are a **draft** and show a "Not yet verified" badge. Each entry must be checked against its official source before real-world use. See [Verifying the knowledge base](#verifying-the-knowledge-base).
 
-## 🧱 Tech stack
+## Tech stack
 
 | Layer | Choice |
 |---|---|
@@ -94,7 +94,7 @@ flowchart TD
 | Testing | pytest |
 | Deployment | Docker, Render blueprint |
 
-## 📁 Project structure
+## Project structure
 
 ```
 sarkari-rehnuma/
@@ -114,7 +114,7 @@ sarkari-rehnuma/
 └── .env.example
 ```
 
-## 🚀 Quick start
+## Quick start
 
 **Requirements:** Python 3.12+ (Docker optional).
 
@@ -151,7 +151,7 @@ Then start the app with the variable loaded (for example `export ANTHROPIC_API_K
 pytest
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
@@ -161,7 +161,7 @@ pytest
 
 Never commit your `.env` file. It is already listed in `.gitignore`.
 
-## 🔌 API reference
+## API reference
 
 ### `POST /api/chat`
 
@@ -213,7 +213,7 @@ Lists all supported services with titles in the requested language.
 ### `GET /api/health`
 Returns `{"status": "ok", "services": 4}`. Used by hosting platforms as a health check.
 
-## ☁️ Deployment
+## Deployment
 
 ### Option 1: Render (free, recommended for hackathons)
 1. Push this repo to GitHub.
@@ -232,7 +232,7 @@ docker run -p 8000:8000 -e ANTHROPIC_API_KEY=your_key sarkari-rehnuma
 
 This works on Railway, Fly.io, Hugging Face Spaces (Docker SDK), a VPS or any container host.
 
-## ✅ Verifying the knowledge base
+## Verifying the knowledge base
 
 Trust is the product, so the knowledge base is the most important file in the repo.
 
@@ -253,7 +253,7 @@ The UI then shows a green **Verified** badge with the date instead of the "not y
 4. Add the official page(s) under `sources`.
 5. Add a test in `tests/test_retrieval.py` and run `pytest`.
 
-## 🛡️ Safety and trust principles
+## Safety and trust principles
 
 1. **No generated answers.** Citizens only see human-reviewed text.
 2. **Fail honestly.** Unknown, ambiguous or out-of-scope questions get "I'm not sure" rather than a best guess.
@@ -262,13 +262,13 @@ The UI then shows a green **Verified** badge with the date instead of the "not y
 5. **Always remind.** Every answer ends with a reminder to confirm with the office, because rules differ by province and district.
 6. **No personal data stored.** The app stores no accounts and does not save questions beyond short server logs.
 
-## 🎯 Impact
+## Impact
 
 - **Saves time and money** by cutting repeat trips caused by missing documents.
 - **Reduces dependence on middlemen** by making requirements free and clear.
 - **Improves access** for people who are not comfortable with English or official websites.
 
-## 🛣️ Roadmap
+## Roadmap
 
 - [ ] Province-specific entries (Punjab, Sindh, KP, Balochistan, ICT)
 - [ ] Full Roman Urdu answers
@@ -279,18 +279,18 @@ The UI then shows a green **Verified** badge with the date instead of the "not y
 - [ ] Admin panel for reviewers to update and verify entries
 - [ ] Scheduled checks that flag source pages that changed
 
-## 👥 Team
+## Team
 
 | Name | Role |
 |---|---|
 | Manahil Fatima | _add your role_ |
 | _teammate_ | _add your role_ |
 
-## ⚖️ Disclaimer
+## Disclaimer
 
 Sarkari Rehnuma is an independent project and is **not an official government service**. It provides general guidance only. Requirements and fees change and vary by province, district and office, so always confirm with the relevant office before you travel or pay.
 
-## 📄 License
+## License
 
 Released under the MIT License. Add a `LICENSE` file to the repo root before publishing.
 
@@ -298,6 +298,6 @@ Released under the MIT License. Add a `LICENSE` file to the repo root before pub
 
 <div align="center">
 
-Built for the **GovTech** track 🇵🇰
+Built for the **GovTech** track
 
 </div>

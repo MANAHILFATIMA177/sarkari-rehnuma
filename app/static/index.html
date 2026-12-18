@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarkari Rehnuma | سرکاری رہنما</title>
+<meta name="description" content="Ask in Urdu, Roman Urdu or English. Get documents, steps and the right office for CNIC, B-Form, domicile and birth certificate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15251e;--muted:#4d5f56;--paper:#f3f5f2;--card:#fff;--line:#c9d3cc;--green:#0b5d3b;--green-ink:#fff;--stamp:#b3261e;--stamp-bg:#fdf0ee;--token:#f0b429;
+--font:"Atkinson Hyperlegible",system-ui,sans-serif;--ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif}
+@media(prefers-color-scheme:dark){:root{--ink:#e8f0ec;--muted:#a3b5ac;--paper:#0f1814;--card:#16241d;--line:#2c4137;--green:#4fc08d;--green-ink:#06231a;--stamp:#ff8a80;--stamp-bg:#2a1715}}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;font:18px/1.55 var(--font);color:var(--ink);min-height:100vh}
+body[dir=rtl]{font-family:var(--ur);line-height:2.1}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:2px solid var(--green)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
+.brand{font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:10px}
+.token{background:var(--token);color:#2b2100;padding:2px 10px;border-radius:3px;font-weight:700;font-size:.9rem;font-family:var(--font)}
+.langs{display:flex;border:1.5px solid var(--green);border-radius:6px;overflow:hidden}
+.langs button{background:none;border:0;color:var(--ink);padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--green);color:var(--green-ink)}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.2;margin:36px 0 8px;letter-spacing:-.01em}
+body[dir=rtl] h1{line-height:1.8}
+.sub{color:var(--muted);margin:0 0 22px}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;font:inherit;padding:14px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.ask button,.chip{font:inherit;cursor:pointer}
+.ask button{background:var(--green);color:var(--green-ink);border:0;border-radius:6px;padding:0 22px;font-weight:700}
+:focus-visible{outline:3px solid var(--token);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.chip:hover{border-color:var(--green)}
+#out{margin:28px 0 60px}
+.file{background:var(--card);border:1.5px solid var(--line);border-inline-start:8px solid var(--green);border-radius:6px;padding:20px 22px}
+.file h2{margin:0 0 4px;font-size:1.5rem}
+.file h3{font-size:1rem;margin:22px 0 6px;color:var(--green)}
+.file ul,.file ol{margin:0;padding-inline-start:22px}
+.file li{margin:4px 0}
+.checklist{list-style:none;padding:0!important}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
+.checklist input{width:22px;height:22px;margin-top:5px;accent-color:var(--green);flex:none}
+.checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+.progress{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.office{background:var(--paper);border-radius:4px;padding:10px 14px}
+.mistakes{background:var(--stamp-bg);border:2px solid var(--stamp);border-radius:4px;padding:10px 16px 12px;margin-top:22px}
+.mistakes h3{color:var(--stamp);margin-top:4px}
+.warn{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:3px;border:1.5px solid var(--stamp);color:var(--stamp);margin-top:6px}
+.badge.ok{border-color:var(--green);color:var(--green)}
+.src a{color:var(--green)}
+.notsure{border-inline-start-color:var(--stamp)}
+.typing{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:no-preference){.file{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
+</style>
+</head>
+<body dir="ltr">
+<header><div class="wrap">
+  <div class="brand"><span class="token">SR</span><span id="brand">Sarkari Rehnuma</span></div>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-l="auto" aria-pressed="true">Auto</button>
+    <button data-l="ur" aria-pressed="false" style="font-family:var(--ur)">اردو</button>
+    <button data-l="en" aria-pressed="false">English</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h1 id="h1">What do you need to get made?</h1>
+  <p class="sub" id="sub">Type in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.</p>
+  <form class="ask" id="f">
+    <input id="q" autocomplete="off" maxlength="500" aria-label="Your question" placeholder="mujhe domicile banwana hai">
+    <button id="go">Ask</button>
+  </form>
+  <div class="chips" id="chips"></div>
+  <section id="out" aria-live="polite"></section>
+</main>
+<footer><div class="wrap" id="foot">Answers come only from a curated, source-linked knowledge base. Not an official government service.</div></footer>
+
+<script>
+const UI={
+ en:{h1:"What do you need to get made?",sub:"Type in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.",ph:"mujhe domicile banwana hai",go:"Ask",
+  docs:"Documents to take",office:"Where to go",steps:"Steps",mist:"Mistakes to avoid",fee:"Fee",src:"Sources",
+  done:(a,b)=>`${a} of ${b} ready`,ver:"Not yet verified by our team",verok:d=>`Verified ${d}`,wait:"Looking this up…",
+  err:"Could not reach the server. Check your internet and try again.",try:"Try one of these:",
+  foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service."},
+ ur:{h1:"آپ کو کیا بنوانا ہے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
+  docs:"ساتھ لے جانے والی دستاویزات",office:"کہاں جانا ہے",steps:"مراحل",mist:"عام غلطیاں",fee:"فیس",src:"ذرائع",
+  done:(a,b)=>`${b} میں سے ${a} تیار`,ver:"ہماری ٹیم نے ابھی تصدیق نہیں کی",verok:d=>`تصدیق شدہ: ${d}`,wait:"تلاش جاری ہے…",
+  err:"سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",try:"ان میں سے کوئی آزمائیں:",
+  foot:"جوابات صرف منتخب اور ماخذ سے جڑے علمی ذخیرے سے آتے ہیں۔ یہ سرکاری سروس نہیں ہے۔"}
+};
+let pref="auto",cur="en";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CHIPS={en:[["CNIC","how to get my first CNIC"],["B-Form","B-Form for my child"],["Domicile","mujhe domicile banwana hai"],["Birth certificate","birth certificate"]],
+ ur:[["شناختی کارڈ","شناختی کارڈ بنوانا ہے"],["ب فارم","بچے کا ب فارم"],["ڈومیسائل","ڈومیسائل بنوانا ہے"],["برتھ سرٹیفکیٹ","برتھ سرٹیفکیٹ"]]};
+
+function applyLang(l){
+  cur=l;const t=UI[l];document.body.dir=l==="ur"?"rtl":"ltr";document.documentElement.lang=l;
+  $("h1").textContent=t.h1;$("sub").textContent=t.sub;$("q").placeholder=t.ph;$("go").textContent=t.go;$("foot").textContent=t.foot;
+  $("chips").innerHTML=CHIPS[l].map(([a,b])=>`<button type="button" class="chip" data-q="${esc(b)}">${esc(a)}</button>`).join("");
+}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{
+  pref=b.dataset.l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  applyLang(pref==="auto"?"en":pref);});
+$("chips").onclick=e=>{const q=e.target.dataset?.q;if(q){$("q").value=q;ask(q);}};
+$("f").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(q)ask(q);};
+
+async function ask(q){
+  $("out").innerHTML=`<p class="typing">${UI[cur].wait}</p>`;
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:q,lang:pref==="auto"?null:pref})});
+    if(!r.ok)throw 0;const d=await r.json();
+    if(pref==="auto"&&d.lang!==cur)applyLang(d.lang);
+    render(d);
+  }catch{$("out").innerHTML=`<div class="file notsure"><p>${UI[cur].err}</p></div>`;}
+}
+
+function render(d){
+  const t=UI[d.lang],o=$("out");
+  if(!d.found){
+    o.innerHTML=`<div class="file notsure"><p><strong>${esc(d.message)}</strong></p><h3>${t.try}</h3><div class="chips">${
+      d.suggestions.map(s=>`<button class="chip" data-q="${esc(s.title)}">${esc(s.title)}</button>`).join("")}</div></div>`;
+    o.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("q").value=c.dataset.q;ask(c.dataset.q)});return;}
+  const a=d.answer,n=a.documents.length;
+  o.innerHTML=`<article class="file">
+    <h2>${esc(a.title)}</h2>
+    <span class="badge ${a.verified?"ok":""}">${a.verified?t.verok(esc(a.last_verified)):t.ver}</span>
+    <h3>${t.office}</h3><div class="office">${esc(a.office)}</div>
+    <h3>${t.docs}</h3>
+    <ul class="checklist">${a.documents.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${esc(x)}</span></label></li>`).join("")}</ul>
+    <p class="progress" id="prog">${t.done(0,n)}</p>
+    <h3>${t.steps}</h3><ol>${a.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="mistakes"><h3>${t.mist}</h3><ul>${a.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <h3>${t.fee}</h3><p style="margin:0">${esc(a.fee_note)}</p>
+    <h3>${t.src}</h3><ul class="src">${a.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ul>
+    <p class="warn">${esc(a.disclaimer)}</p></article>`;
+  o.querySelectorAll(".checklist input").forEach(c=>c.onchange=()=>{
+    $("prog").textContent=t.done(o.querySelectorAll(".checklist input:checked").length,n);});
+}
+applyLang("en");
+</script>
+</body>
+</html>

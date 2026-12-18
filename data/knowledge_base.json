@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "note": "DRAFT knowledge base. Every entry must be checked against its official source by a team member before launch. Set last_verified to the date you checked and verified to true.",
+    "disclaimer_en": "Requirements can differ by province, district and office, and change over time. Always confirm with the office before you travel.",
+    "disclaimer_ur": "ضروریات صوبے، ضلع اور دفتر کے لحاظ سے مختلف ہو سکتی ہیں اور وقت کے ساتھ بدلتی رہتی ہیں۔ جانے سے پہلے دفتر سے تصدیق ضرور کر لیں۔"
+  },
+  "services": [
+    {
+      "id": "cnic_first_time",
+      "aliases": ["cnic", "id card", "shanakhti card", "shanakhti", "identity card", "nic", "nadra", "smart card", "شناختی کارڈ", "کارڈ", "نادرا", "ایچ کارڈ", "card banwana", "id banwana"],
+      "title": {"en": "First-time CNIC (age 18+)", "ur": "پہلا شناختی کارڈ (18 سال یا زیادہ)"},
+      "office": {"en": "Any NADRA Registration Centre, or online through the Pak-ID app/portal for eligible cases.", "ur": "کوئی بھی نادرا رجسٹریشن سینٹر، یا اہل صورتوں میں پاک آئی ڈی ایپ/پورٹل کے ذریعے آن لائن۔"},
+      "documents": {
+        "en": ["Applicant's own B-Form (Child Registration Certificate)", "Original CNICs of father and mother (or guardian)", "Educational certificate or other proof of date of birth, if the B-Form is not available", "Applicant must come in person for photo and fingerprints"],
+        "ur": ["درخواست گزار کا اپنا ب فارم (چائلڈ رجسٹریشن سرٹیفکیٹ)", "والد اور والدہ (یا سرپرست) کے اصل شناختی کارڈ", "اگر ب فارم موجود نہ ہو تو تعلیمی سند یا تاریخ پیدائش کا دوسرا ثبوت", "تصویر اور انگلیوں کے نشانات کے لیے درخواست گزار کا خود جانا ضروری ہے"]
+      },
+      "steps": {
+        "en": ["Collect the documents above, with photocopies.", "Visit a NADRA Registration Centre, or start online at the Pak-ID portal if you qualify.", "Get your token and submit the documents at the counter.", "Photo and fingerprints are taken on the spot.", "Pay the fee for the service speed you choose (normal, urgent, executive).", "Keep the tracking ID/receipt and collect the card or track it online."],
+        "ur": ["اوپر دی گئی دستاویزات فوٹو کاپیوں سمیت جمع کریں۔", "نادرا رجسٹریشن سینٹر جائیں، یا اہل ہوں تو پاک آئی ڈی پورٹل پر آن لائن شروع کریں۔", "ٹوکن لیں اور کاؤنٹر پر دستاویزات جمع کروائیں۔", "تصویر اور انگلیوں کے نشانات موقع پر لیے جاتے ہیں۔", "اپنی پسند کی رفتار (عام، فوری، ایگزیکٹو) کے مطابق فیس ادا کریں۔", "ٹریکنگ آئی ڈی/رسید سنبھال کر رکھیں اور کارڈ وصول کریں یا آن لائن ٹریک کریں۔"]
+      },
+      "mistakes": {
+        "en": ["Going without parents' original CNICs.", "Spelling or date of birth differing between documents.", "Applying before age 18 (under 18 gets a B-Form, not a CNIC)."],
+        "ur": ["والدین کے اصل شناختی کارڈ کے بغیر چلے جانا۔", "دستاویزات میں نام کے ہجے یا تاریخ پیدائش کا مختلف ہونا۔", "18 سال سے پہلے درخواست دینا (18 سال سے کم عمر کے لیے ب فارم بنتا ہے)۔"]
+      },
+      "fee_note": {"en": "Fees change. Check the current fee on the NADRA website or at the centre.", "ur": "فیس بدلتی رہتی ہے۔ موجودہ فیس نادرا کی ویب سائٹ یا سینٹر سے معلوم کریں۔"},
+      "sources": [{"title": "NADRA official website", "url": "https://www.nadra.gov.pk"}, {"title": "NADRA Pak-ID portal", "url": "https://id.nadra.gov.pk"}],
+      "verified": false, "last_verified": null
+    },
+    {
+      "id": "bform",
+      "aliases": ["b form", "bform", "b-form", "ب فارم", "بی فارم", "crc", "child registration", "bacha registration", "bachay ka form", "bache ka card", "child certificate"],
+      "title": {"en": "B-Form (Child Registration Certificate)", "ur": "ب فارم (چائلڈ رجسٹریشن سرٹیفکیٹ)"},
+      "office": {"en": "NADRA Registration Centre (or Pak-ID online for eligible parents).", "ur": "نادرا رجسٹریشن سینٹر (یا اہل والدین کے لیے پاک آئی ڈی آن لائن)۔"},
+      "documents": {
+        "en": ["Original CNIC of at least one parent (parent must attend)", "Child's birth certificate from the Union Council, or other proof such as school record or vaccination card", "Parents' marriage certificate (NADRA may ask for it)", "Child's presence may be required for the photo"],
+        "ur": ["کم از کم ایک والد/والدہ کا اصل شناختی کارڈ (والدین کا خود جانا ضروری ہے)", "یونین کونسل کا برتھ سرٹیفکیٹ، یا اسکول ریکارڈ/حفاظتی ٹیکوں کا کارڈ جیسا کوئی ثبوت", "والدین کا نکاح نامہ (نادرا مانگ سکتا ہے)", "تصویر کے لیے بچے کا ساتھ جانا ضروری ہو سکتا ہے"]
+      },
+      "steps": {
+        "en": ["Get the child's birth certificate first if you do not have one.", "Go to NADRA with the parent's original CNIC and the documents above.", "Submit at the counter and confirm the child's name and date of birth on the form.", "Pay the fee and keep the receipt.", "Collect the B-Form or track it online."],
+        "ur": ["اگر بچے کا برتھ سرٹیفکیٹ نہیں ہے تو پہلے وہ بنوائیں۔", "والد/والدہ کے اصل شناختی کارڈ اور مذکورہ دستاویزات کے ساتھ نادرا جائیں۔", "کاؤنٹر پر جمع کروائیں اور فارم پر بچے کا نام اور تاریخ پیدائش دوبارہ دیکھ لیں۔", "فیس ادا کریں اور رسید رکھیں۔", "ب فارم وصول کریں یا آن لائن ٹریک کریں۔"]
+      },
+      "mistakes": {
+        "en": ["Not having the birth certificate ready.", "Parent's CNIC expired or details not matching the child's records.", "Wrong spelling of the child's name, which is hard to fix later."],
+        "ur": ["برتھ سرٹیفکیٹ تیار نہ ہونا۔", "والدین کا شناختی کارڈ ایکسپائر ہونا یا تفصیلات کا بچے کے ریکارڈ سے مختلف ہونا۔", "بچے کے نام کے غلط ہجے، جنہیں بعد میں درست کرانا مشکل ہوتا ہے۔"]
+      },
+      "fee_note": {"en": "Check the current fee with NADRA.", "ur": "موجودہ فیس نادرا سے معلوم کریں۔"},
+      "sources": [{"title": "NADRA official website", "url": "https://www.nadra.gov.pk"}],
+      "verified": false, "last_verified": null
+    },
+    {
+      "id": "domicile",
+      "aliases": ["domicile", "domecile", "domical", "domcile", "ڈومیسائل", "رہائشی سرٹیفکیٹ", "residence certificate", "residential certificate", "domicile banwana", "dom"],
+      "title": {"en": "Domicile Certificate", "ur": "ڈومیسائل سرٹیفکیٹ"},
+      "office": {"en": "District administration: the Deputy Commissioner (DC) office of your district. Some provinces also offer it through a citizen service centre or online portal. The exact office varies by province.", "ur": "ضلعی انتظامیہ: آپ کے ضلع کا ڈپٹی کمشنر (ڈی سی) آفس۔ بعض صوبوں میں سٹیزن سروس سینٹر یا آن لائن پورٹل سے بھی ملتا ہے۔ صحیح دفتر صوبے کے لحاظ سے مختلف ہے۔"},
+      "documents": {
+        "en": ["Photocopy of your CNIC (and original for checking)", "Photocopy of your father's CNIC, and his domicile if available", "Proof of residence, such as a utility bill or property/rent paper", "Recent passport-size photographs", "Application form and any affidavit the office asks for"],
+        "ur": ["اپنے شناختی کارڈ کی فوٹو کاپی (اور تصدیق کے لیے اصل)", "والد کے شناختی کارڈ کی فوٹو کاپی، اور ممکن ہو تو ان کا ڈومیسائل", "رہائش کا ثبوت، جیسے بجلی/گیس کا بل یا ملکیت/کرایہ نامہ", "حالیہ پاسپورٹ سائز تصاویر", "درخواست فارم اور دفتر کی مانگ پر حلف نامہ"]
+      },
+      "steps": {
+        "en": ["Confirm with your district office which form and documents they require.", "Fill in the application form.", "Attach the documents above.", "Submit at the DC office or service centre and get a receipt.", "The office may verify your address before issuing.", "Collect the certificate on the date given."],
+        "ur": ["اپنے ضلعی دفتر سے معلوم کریں کہ کون سا فارم اور دستاویزات درکار ہیں۔", "درخواست فارم پُر کریں۔", "مذکورہ دستاویزات لگائیں۔", "ڈی سی آفس یا سروس سینٹر میں جمع کروائیں اور رسید لیں۔", "جاری کرنے سے پہلے دفتر آپ کے پتے کی تصدیق کر سکتا ہے۔", "بتائی گئی تاریخ پر سرٹیفکیٹ وصول کریں۔"]
+      },
+      "mistakes": {
+        "en": ["Applying in a district where you do not permanently reside.", "No proof of residence in your or your father's name.", "Not carrying original CNIC for verification."],
+        "ur": ["ایسے ضلع میں درخواست دینا جہاں آپ مستقل رہائش پذیر نہیں۔", "اپنے یا والد کے نام پر رہائش کا ثبوت نہ ہونا۔", "تصدیق کے لیے اصل شناختی کارڈ ساتھ نہ لے جانا۔"]
+      },
+      "fee_note": {"en": "Fees and processing time vary by province. Ask the office.", "ur": "فیس اور وقت صوبے کے لحاظ سے مختلف ہوتے ہیں۔ دفتر سے پوچھیں۔"},
+      "sources": [{"title": "Government of Pakistan portal", "url": "https://www.pakistan.gov.pk"}],
+      "verified": false, "last_verified": null
+    },
+    {
+      "id": "birth_certificate",
+      "aliases": ["birth certificate", "birth cert", "janam", "janam certificate", "paidaish", "pedaish", "پیدائش", "برتھ سرٹیفکیٹ", "پیدائشی سرٹیفکیٹ", "birth registration", "bacha registration", "uc", "union council", "یونین کونسل"],
+      "title": {"en": "Birth Certificate", "ur": "برتھ سرٹیفکیٹ (پیدائشی سند)"},
+      "office": {"en": "Your Union Council / local government birth registration office. Rules and online options vary by province.", "ur": "آپ کی یونین کونسل / مقامی حکومت کا پیدائش رجسٹریشن دفتر۔ قواعد اور آن لائن سہولت صوبے کے لحاظ سے مختلف ہیں۔"},
+      "documents": {
+        "en": ["Hospital or midwife birth slip or proof of birth", "Original CNICs of both parents (and photocopies)", "Parents' marriage certificate", "Application form from the Union Council"],
+        "ur": ["ہسپتال یا دائی کی پیدائش کی پرچی یا پیدائش کا ثبوت", "دونوں والدین کے اصل شناختی کارڈ (اور فوٹو کاپیاں)", "والدین کا نکاح نامہ", "یونین کونسل سے حاصل کردہ درخواست فارم"]
+      },
+      "steps": {
+        "en": ["Ask the Union Council what its deadline is for free or late registration.", "Fill in the form and attach the documents.", "Submit to the Union Council secretary and get a receipt.", "Collect the certificate, and check every name and date before leaving."],
+        "ur": ["یونین کونسل سے معلوم کریں کہ مفت یا تاخیر سے اندراج کی مدت کیا ہے۔", "فارم پُر کریں اور دستاویزات لگائیں۔", "یونین کونسل کے سیکرٹری کو جمع کروائیں اور رسید لیں۔", "سرٹیفکیٹ وصول کریں اور جانے سے پہلے ہر نام اور تاریخ دیکھ لیں۔"]
+      },
+      "mistakes": {
+        "en": ["Waiting too long, which can mean extra steps or fees.", "Registering in the wrong Union Council.", "Not checking spellings before leaving the counter."],
+        "ur": ["بہت دیر کرنا، جس سے اضافی مراحل یا فیس ہو سکتی ہے۔", "غلط یونین کونسل میں اندراج کروانا۔", "کاؤنٹر چھوڑنے سے پہلے ہجے نہ دیکھنا۔"]
+      },
+      "fee_note": {"en": "Late registration may cost more. Ask your Union Council.", "ur": "تاخیر سے اندراج پر زیادہ فیس ہو سکتی ہے۔ اپنی یونین کونسل سے پوچھیں۔"},
+      "sources": [{"title": "NADRA official website", "url": "https://www.nadra.gov.pk"}, {"title": "Government of Pakistan portal", "url": "https://www.pakistan.gov.pk"}],
+      "verified": false, "last_verified": null
+    }
+  ]
+}

@@ -61,7 +61,7 @@ The model is a **router, not a writer**. The text a citizen reads always comes w
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload                          # http://localhost:8000
-pytest                                                 # 27 tests
+pytest                                                 # 30 tests
 ```
 Works immediately with no keys. For the optional LLM router copy `.env.example` to `.env`, add a free **Groq** or **Gemini** key, and export it before starting. Check `/api/health` → `"llm_router": "groq"`. If a model name is retired, change `GROQ_MODEL` / `GEMINI_MODEL`.
 
@@ -87,7 +87,7 @@ Works immediately with no keys. For the optional LLM router copy `.env.example` 
 Interactive docs are at `/docs`.
 
 ## Knowledge base: be honest about verification
-All 8 entries are written conservatively and show **"Not yet verified"** until a team member checks each against its official source, fixes any difference in both `en` and `ur`, and sets `"verified": true` and `"last_verified": "YYYY-MM-DD"`. The app refuses to start if an entry is missing a field or its English and Urdu lists differ in length. To add a service, copy an entry, add aliases (Urdu, Roman Urdu, misspellings), add sources, and add a test.
+All 9 entries are written conservatively and show **"Not yet verified"** until a team member checks each against its official source, fixes any difference in both `en` and `ur`, and sets `"verified": true` and `"last_verified": "YYYY-MM-DD"`. The app refuses to start if an entry is missing a field or its English and Urdu lists differ in length. To add a service, copy an entry, add aliases (Urdu, Roman Urdu, misspellings), add sources, and add a test.
 
 ## Safety and trust principles
 1. No generated answers: citizens only see human-reviewed text.

@@ -94,7 +94,8 @@ async def chat(body: ChatIn):
     if sid is None:
         near = retrieval.candidates(body.message) or None
         return {"found": False, "lang": lang, "message": NOT_SURE[lang], "suggestions": suggestions(lang, near)}
-    return {"found": True, "lang": lang, "via": via, "answer": retrieval.render(sid, lang)}
+    return {"found": True, "lang": lang, "via": via, "answer": retrieval.render(sid, lang),
+            "focus": retrieval.focus(sid, body.message, lang)}
 
 
 @app.post("/api/feedback", status_code=204)

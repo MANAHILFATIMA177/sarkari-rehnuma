@@ -613,7 +613,31 @@
     }
    ],
    "verified": false,
-   "last_verified": null
+   "last_verified": null,
+   "faqs": {
+    "parents": {
+     "en": [
+      "If you are 18 or older: no, you do not need to bring your parents. You apply yourself with your own original CNIC, its photocopies and the paid fee receipt.",
+      "If you are under 18: yes. A parent or a court-appointed legal guardian must come with the child and bring their original CNIC. Also bring the child's B-Form.",
+      "Special cases (for example divorced or separated parents) may need extra papers, so confirm with your Regional Passport Office before you go."
+     ],
+     "ur": [
+      "اگر آپ کی عمر 18 سال یا زیادہ ہے: نہیں، والدین کو ساتھ لے جانا ضروری نہیں۔ آپ خود اپنے اصل شناختی کارڈ، اس کی فوٹو کاپیوں اور جمع شدہ فیس کی رسید کے ساتھ درخواست دیں گے۔",
+      "اگر عمر 18 سال سے کم ہے: جی ہاں۔ والدین میں سے کسی ایک کا، یا عدالت کے مقرر کردہ سرپرست کا بچے کے ساتھ جانا ضروری ہے، اور وہ اپنا اصل شناختی کارڈ ساتھ لائیں۔ بچے کا ب فارم بھی ساتھ رکھیں۔",
+      "خاص صورتوں (مثلاً والدین کی علیحدگی یا طلاق) میں اضافی کاغذات لگ سکتے ہیں، اس لیے جانے سے پہلے اپنے علاقائی پاسپورٹ آفس سے تصدیق کر لیں۔"
+     ]
+    },
+    "abroad": {
+     "en": [
+      "The passport is the first step for travelling abroad. The visa for the country you want to visit is a separate process, done through that country's embassy or its official visa portal.",
+      "Most countries want some months of passport validity left, so check the visa rules of your destination before choosing the passport validity."
+     ],
+     "ur": [
+      "بیرونِ ملک سفر کے لیے پاسپورٹ پہلا قدم ہے۔ جس ملک جانا ہے اس کا ویزا الگ مرحلہ ہے، جو اس ملک کے سفارت خانے یا سرکاری ویزا پورٹل سے ہوتا ہے۔",
+      "زیادہ تر ممالک پاسپورٹ میں کچھ مہینوں کی مدت باقی ہونا مانگتے ہیں، اس لیے پاسپورٹ کی مدت چننے سے پہلے اس ملک کے ویزا قواعد دیکھ لیں۔"
+     ]
+    }
+   }
   },
   {
    "id": "driving_licence",

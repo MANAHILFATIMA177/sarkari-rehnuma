@@ -95,6 +95,11 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0;co
 #mdone{background:var(--green);color:var(--green-ink)}#mcancel{background:none;color:var(--ink);border-color:var(--line)}
 @media(prefers-reduced-motion:no-preference){.file{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}.pulse{animation:pl 1.3s ease-out infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(168,35,27,.5)}100%{box-shadow:0 0 0 26px rgba(168,35,27,0)}}}
 @media(max-width:520px){.ask{flex-wrap:wrap}.ask input{flex-basis:100%}.go{flex:1;padding:12px}.mic{width:48px;height:46px}.file{padding:20px 16px}}
+.qb{background:var(--green);color:var(--green-ink);border-radius:14px 14px 4px 14px;padding:10px 16px;margin:0 0 12px;max-width:85%;margin-inline-start:auto;width:fit-content;word-break:break-word}
+body[dir=rtl] .qb{border-radius:14px 14px 14px 4px}
+.ans{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:12px;padding:6px 20px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.ans h3{margin:14px 0 6px;color:var(--green)}.ans p{margin:6px 0}.ans ul{margin:6px 0;padding-inline-start:22px}
+details.full{margin-top:6px}details.full>summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 2px}
 @media print{header,.hero,.grid,.sec,.actions,.fb,footer,.offline,.chips,.mo{display:none!important}.file{border:0;box-shadow:none}}
 </style>
 </head>
@@ -132,14 +137,14 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0;co
 <script>
 const UI={
  en:{tag:"Citizen paperwork guide",pop:"Services",trust:["Curated, source-linked answers","Urdu, Roman Urdu and English","Free and works offline"],h1:"How can we help with your paperwork?",sub:"Type or speak in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.",ph:"mujhe domicile banwana hai",go:"Ask",
-  docs:"Documents to take",office:"Where to go",steps:"Steps",mist:"Mistakes to avoid",fee:"Fee",src:"Sources",
+  docs:"Documents to take",full:"Show the full step-by-step guide",office:"Where to go",steps:"Steps",mist:"Mistakes to avoid",fee:"Fee",src:"Sources",
   done:(a,b)=>`${a} of ${b} ready`,ver:"Not yet verified by our team",verok:d=>`Verified ${d}`,wait:"Looking this up…",
   err:"Could not reach the server. Check your internet and try again.",many:"Too many questions. Please wait a minute.",try:"Did you mean one of these?",
   listen:"Listen",stop:"Stop",share:"WhatsApp",print:"Print",map:"Find office",helpful:"Was this helpful?",thanks:"Thank you!",
   foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service.",offline:"You are offline. Saved answers may still open.",
   listening:"Microphone is on. Listening…",speak:"Speak now",mdone:"Done",cancel:"Cancel",denied:"Microphone is blocked. Allow it in your browser’s address bar and try again.",nospeech:"I could not hear anything. Please try again.",micerr:"Voice input did not work. Please type your question."},
  ur:{tag:"شہری دستاویزات کی رہنمائی",pop:"خدمات",trust:["منتخب اور ماخذ سے جڑے جوابات","اردو، رومن اردو اور انگریزی","مفت اور آف لائن بھی کارآمد"],h1:"آپ کی دستاویزات میں کیا مدد چاہیے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں یا بولیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
-  docs:"ساتھ لے جانے والی دستاویزات",office:"کہاں جانا ہے",steps:"مراحل",mist:"عام غلطیاں",fee:"فیس",src:"ذرائع",
+  docs:"ساتھ لے جانے والی دستاویزات",full:"مکمل تفصیلی گائیڈ دیکھیں",office:"کہاں جانا ہے",steps:"مراحل",mist:"عام غلطیاں",fee:"فیس",src:"ذرائع",
   done:(a,b)=>`${b} میں سے ${a} تیار`,ver:"ہماری ٹیم نے ابھی تصدیق نہیں کی",verok:d=>`تصدیق شدہ: ${d}`,wait:"تلاش جاری ہے…",
   err:"سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",many:"بہت زیادہ سوالات۔ ایک منٹ انتظار کریں۔",try:"کیا آپ کا مطلب یہ تھا؟",
   listen:"سنیں",stop:"بند",share:"واٹس ایپ",print:"پرنٹ",map:"دفتر تلاش کریں",helpful:"کیا یہ مفید تھا؟",thanks:"شکریہ!",
@@ -166,7 +171,7 @@ const P={
  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1 7.8 7.8 7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'};
 const SVC={cnic_first_time:"idc",bform:"users",cnic_marriage_update:"edit",domicile:"home",birth_certificate:"file",cnic_renewal:"sync",passport:"book",driving_licence:"car",marriage_certificate:"heart"};
 const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-let pref="auto",cur="en",last=null;
+let pref="auto",cur="en",last=null,lastQ="";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -198,11 +203,11 @@ async function call(url,opt){
 }
 async function ask(q){
   const d=await call("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,lang:pref==="auto"?null:pref})});
-  if(!d)return;if(pref==="auto"&&d.lang!==cur)applyLang(d.lang);last=d;show(d);
+  if(!d)return;lastQ=q;if(pref==="auto"&&d.lang!==cur)applyLang(d.lang);last=d;show(d);
 }
 async function openService(id){
   const a=await call(`/api/services/${id}?lang=${cur}`);if(!a)return;
-  last={found:true,lang:cur,answer:a};show(last);$("out").scrollIntoView({behavior:"smooth"});
+  lastQ="";last={found:true,lang:cur,answer:a,focus:[]};show(last);$("out").scrollIntoView({behavior:"smooth"});
 }
 function plain(a,t){
   return [a.title,"",t.office+": "+a.office,"",t.docs+":",...a.documents.map(x=>"- "+x),"",t.steps+":",...a.steps.map((x,i)=>`${i+1}. ${x}`),"",t.mist+":",...a.mistakes.map(x=>"- "+x),"",a.disclaimer,"","Sarkari Rehnuma"].join("\n");
@@ -216,7 +221,9 @@ function show(d){
     o.querySelectorAll(".chip").forEach(c=>c.onclick=()=>openService(c.dataset.id));return;}
   const a=d.answer,n=a.documents.length,key="chk:"+a.service_id,saved=store.get(key)||[];
   const map=a.map_query?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.map_query)}`:null;
-  o.innerHTML=`<article class="file">
+  const fo=(d.focus||[]).map(b=>`<h3>${esc(b.heading)}</h3>`+(b.items?`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:b.lines.map(x=>`<p>${esc(x)}</p>`).join(""))).join("");
+  const hasF=!!fo;
+  o.innerHTML=(lastQ&&hasF?`<div class="qb">${esc(lastQ)}</div>`:"")+(hasF?`<div class="ans">${fo}</div>`:"")+(hasF?`<details class="full"><summary>${t.full}</summary>`:"")+`<article class="file">
     <h2>${esc(a.title)}</h2>
     <span class="badge ${a.verified?"ok":""}">${a.verified?t.verok(esc(a.last_verified)):t.ver}</span>
     <div class="actions">
@@ -234,7 +241,7 @@ function show(d){
     <h3>${t.fee}</h3><p style="margin:0">${esc(a.fee_note)}</p>
     <h3>${t.src}</h3><ul class="src">${a.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ul>
     <div class="fb" id="fb">${t.helpful}<button class="act" data-v="1" aria-label="Yes">${I("up",16)}</button><button class="act dn" data-v="0" aria-label="No">${I("up",16)}</button></div>
-    <p class="warn">${esc(a.disclaimer)}</p></article>`;
+    <p class="warn">${esc(a.disclaimer)}</p></article>`+(hasF?`</details>`:"");
   const upd=()=>{const on=[...o.querySelectorAll(".checklist input:checked")].map(c=>+c.dataset.i);
     store.set(key,on);$("prog").textContent=t.done(on.length,n);$("bar").style.width=(100*on.length/n)+"%";};
   o.querySelectorAll(".checklist input").forEach(c=>c.onchange=upd);upd();

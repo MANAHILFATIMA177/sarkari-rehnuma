@@ -91,7 +91,6 @@
    ],
    "verified": false,
    "last_verified": null,
-   "icon": "🆔",
    "map_query": "NADRA Registration Centre"
   },
   {
@@ -173,12 +172,10 @@
    ],
    "verified": false,
    "last_verified": null,
-   "icon": "👶",
    "map_query": "NADRA Registration Centre"
   },
   {
    "id": "cnic_marriage_update",
-   "icon": "💍",
    "map_query": "NADRA Registration Centre",
    "aliases": [
     "naam change",
@@ -361,7 +358,6 @@
    ],
    "verified": false,
    "last_verified": null,
-   "icon": "🏠",
    "map_query": "Deputy Commissioner Office"
   },
   {
@@ -445,12 +441,10 @@
    ],
    "verified": false,
    "last_verified": null,
-   "icon": "🍼",
    "map_query": "Union Council office"
   },
   {
    "id": "cnic_renewal",
-   "icon": "🔄",
    "map_query": "NADRA Registration Centre",
    "aliases": [
     "cnic renewal",
@@ -548,7 +542,6 @@
   },
   {
    "id": "passport",
-   "icon": "🛂",
    "map_query": "Regional Passport Office",
    "aliases": [
     "passport",
@@ -624,7 +617,6 @@
   },
   {
    "id": "driving_licence",
-   "icon": "🚗",
    "map_query": "driving licence office",
    "aliases": [
     "driving licence",
@@ -705,7 +697,6 @@
   },
   {
    "id": "marriage_certificate",
-   "icon": "💍",
    "map_query": "Union Council office",
    "aliases": [
     "marriage certificate",

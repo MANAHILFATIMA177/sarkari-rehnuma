@@ -85,7 +85,7 @@ def candidates(query: str, n: int = 3):
 def render(service_id: str, lang: str) -> dict:
     s = SERVICES[service_id]
     return {
-        "service_id": s["id"], "icon": s.get("icon", "📄"),
+        "service_id": s["id"],
         "title": s["title"][lang], "office": s["office"][lang],
         "documents": s["documents"][lang], "steps": s["steps"][lang],
         "mistakes": s["mistakes"][lang], "fee_note": s["fee_note"][lang],

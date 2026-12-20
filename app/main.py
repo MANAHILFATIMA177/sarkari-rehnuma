@@ -62,8 +62,7 @@ class FeedbackIn(BaseModel):
 
 def suggestions(lang, ids=None):
     ids = ids or list(retrieval.SERVICES)
-    return [{"id": i, "icon": retrieval.SERVICES[i].get("icon", "📄"),
-             "title": retrieval.SERVICES[i]["title"][lang]} for i in ids]
+    return [{"id": i, "title": retrieval.SERVICES[i]["title"][lang]} for i in ids]
 
 
 @app.get("/api/health")

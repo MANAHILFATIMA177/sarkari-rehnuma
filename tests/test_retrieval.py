@@ -15,6 +15,9 @@ from app import retrieval as r
     ("driving licence kaise banta hai", "driving_licence"),
     ("ڈرائیونگ لائسنس", "driving_licence"),
     ("nikah nama registration", "marriage_certificate"),
+    ("meri shaadi hoi hai mujhe apne id card pe naam change karwana hai father ki jagah husband ka naam", "cnic_marriage_update"),
+    ("shadi ke baad cnic mein husband ka naam", "cnic_marriage_update"),
+    ("شادی کے بعد شناختی کارڈ پر شوہر کا نام", "cnic_marriage_update"),
     ("نکاح نامہ", "marriage_certificate"),
 ])
 def test_matches(q, sid):

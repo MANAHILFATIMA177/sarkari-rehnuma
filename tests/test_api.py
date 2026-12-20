@@ -7,7 +7,7 @@ c = TestClient(app)
 
 def test_health():
     j = c.get("/api/health").json()
-    assert j["status"] == "ok" and j["services"] >= 8
+    assert j["status"] == "ok" and j["services"] >= 9
 
 def test_chat_found_and_language():
     j = c.post("/api/chat", json={"message": "مجھے پاسپورٹ بنوانا ہے"}).json()

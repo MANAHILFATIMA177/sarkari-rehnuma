@@ -4,107 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sarkari Rehnuma | سرکاری رہنما</title>
-<meta name="description" content="Ask in Urdu, Roman Urdu or English. Get documents, steps and the right office for CNIC, B-Form, domicile, passport and more.">
+<meta name="description" content="Government paperwork explained in Urdu, Roman Urdu and English. Documents, steps and the right office for CNIC, B-Form, domicile, passport and more.">
 <meta name="theme-color" content="#0b5d3b">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#15251e;--muted:#4d5f56;--paper:#f3f5f2;--card:#fff;--line:#c9d3cc;--green:#0b5d3b;--green-ink:#fff;--stamp:#b3261e;--stamp-bg:#fdf0ee;--token:#f0b429;
---font:"Atkinson Hyperlegible",system-ui,sans-serif;--ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif}
-@media(prefers-color-scheme:dark){:root{--ink:#e8f0ec;--muted:#a3b5ac;--paper:#0f1814;--card:#16241d;--line:#2c4137;--green:#4fc08d;--green-ink:#06231a;--stamp:#ff8a80;--stamp-bg:#2a1715}}
-*{box-sizing:border-box}html{background:var(--paper)}
-body{margin:0;font:18px/1.55 var(--font);color:var(--ink);min-height:100vh}
+:root{--ink:#14211b;--muted:#55665d;--paper:#f4f6f4;--card:#fff;--line:#dbe3de;--green:#0b5d3b;--green2:#0f7a4e;--green-ink:#fff;--soft:#e8f2ec;--stamp:#a8231b;--stamp-bg:#fcefed;--gold:#c8962a;
+--shadow:0 1px 2px rgba(16,40,28,.06),0 6px 20px rgba(16,40,28,.07);--font:"Inter",system-ui,"Segoe UI",sans-serif;--ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif}
+@media(prefers-color-scheme:dark){:root{--ink:#e6efe9;--muted:#9fb2a8;--paper:#0d1612;--card:#14221b;--line:#27392f;--green:#4fc08d;--green2:#3aa877;--green-ink:#06231a;--soft:#183026;--stamp:#ff8a80;--stamp-bg:#2a1715;--shadow:none}}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 var(--font);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
 body[dir=rtl]{font-family:var(--ur);line-height:2.1}
-.wrap{max-width:780px;margin:0 auto;padding:0 20px}
-header{border-bottom:2px solid var(--green)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
-.brand{font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:10px}
-.token{background:var(--token);color:#2b2100;padding:2px 10px;border-radius:3px;font-weight:700;font-size:.9rem;font-family:var(--font)}
-.langs{display:flex;border:1.5px solid var(--green);border-radius:6px;overflow:hidden}
-.langs button{background:none;border:0;color:var(--ink);padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;border-radius:9px;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font:700 .95rem var(--font);letter-spacing:.02em;border-bottom:3px solid var(--gold)}
+.bn{line-height:1.2}.bn b{font-size:1.05rem;display:block}.bn small{color:var(--muted);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+body[dir=rtl] .bn small{letter-spacing:0;text-transform:none}
+.langs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
+.langs button{background:none;border:0;color:var(--ink);padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer;font-weight:500}
 .langs button[aria-pressed=true]{background:var(--green);color:var(--green-ink)}
-h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.2;margin:34px 0 8px;letter-spacing:-.01em}
-body[dir=rtl] h1{line-height:1.8}
-.sub{color:var(--muted);margin:0 0 22px}
-.ask{display:flex;gap:8px}
-.ask input{flex:1;min-width:0;font:inherit;padding:14px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.hero{background:linear-gradient(135deg,#08492e,#0b6b43);color:#fff;padding:44px 0 56px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
+body[dir=rtl] .hero h1{line-height:1.8}
+.hero .sub{color:#cfe6da;margin:0 0 24px;max-width:620px}
+.ask{display:flex;gap:8px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ask input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:0;background:transparent;color:#14211b;outline:0}
+.ask input::placeholder{color:#6b7b72}
 button{font:inherit;cursor:pointer}
-.ask .go{background:var(--green);color:var(--green-ink);border:0;border-radius:6px;padding:0 22px;font-weight:700}
-.mic{background:var(--card);border:2px solid var(--ink);border-radius:6px;width:54px;font-size:1.3rem;color:var(--ink)}
-.mic.on{background:var(--stamp);color:#fff;border-color:var(--stamp)}
-:focus-visible{outline:3px solid var(--token);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:18px 0 0}
-.svc{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;text-align:start;color:var(--ink);display:flex;gap:10px;align-items:center;line-height:1.3}
-.svc:hover{border-color:var(--green)}.svc .ic{font-size:1.6rem}.svc span:last-child{font-size:.95rem}
-#out{margin:26px 0 60px}
-.file{background:var(--card);border:1.5px solid var(--line);border-inline-start:8px solid var(--green);border-radius:6px;padding:20px 22px}
-.file h2{margin:0 0 4px;font-size:1.5rem}
-.file h3{font-size:1rem;margin:22px 0 6px;color:var(--green)}
-.file ul,.file ol{margin:0;padding-inline-start:22px}.file li{margin:4px 0}
+.go{background:var(--green);color:#fff;border:0;border-radius:8px;padding:0 24px;font-weight:600}
+.go:hover{background:var(--green2)}
+.mic{background:var(--soft);border:0;border-radius:8px;width:48px;color:var(--green);display:grid;place-items:center}
+.mic.on{background:var(--stamp);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;color:#cfe6da;font-size:.85rem;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:7px}
+h2.sec{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:34px 0 12px;font-weight:600}
+body[dir=rtl] h2.sec{letter-spacing:0;text-transform:none;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:start;color:var(--ink);display:flex;gap:14px;align-items:center;line-height:1.35;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.svc:hover{border-color:var(--green);transform:translateY(-1px)}
+.svc .ic{width:42px;height:42px;border-radius:9px;background:var(--soft);color:var(--green);display:grid;place-items:center;flex:none}
+.svc span:last-child{font-size:.93rem;font-weight:500}
+#out{margin:30px 0 56px;scroll-margin-top:80px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:var(--shadow);border-top:4px solid var(--green)}
+.file h2{margin:0 0 8px;font-size:1.55rem;line-height:1.3;letter-spacing:-.01em}
+.file h3{font-size:.78rem;margin:26px 0 10px;color:var(--green);text-transform:uppercase;letter-spacing:.09em;font-weight:700}
+body[dir=rtl] .file h3{letter-spacing:0;text-transform:none;font-size:1rem}
+.file ul,.file ol{margin:0;padding-inline-start:22px}.file li{margin:6px 0}
+.file ol li::marker{color:var(--green);font-weight:700}
 .checklist{list-style:none;padding:0!important}
-.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
-.checklist input{width:22px;height:22px;margin-top:5px;accent-color:var(--green);flex:none}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.checklist label:hover{border-color:var(--green)}
+.checklist input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
 .checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
-.progress{color:var(--muted);font-size:.9rem;margin:4px 0 0}
-.office{background:var(--paper);border-radius:4px;padding:10px 14px}
-.mistakes{background:var(--stamp-bg);border:2px solid var(--stamp);border-radius:4px;padding:10px 16px 12px;margin-top:22px}
-.mistakes h3{color:var(--stamp);margin-top:4px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.act{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:.9rem}
-.act:hover{border-color:var(--green)}
-.fb{margin-top:18px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
-.warn{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.95rem}
-.badge{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:3px;border:1.5px solid var(--stamp);color:var(--stamp);margin-top:6px}
-.badge.ok{border-color:var(--green);color:var(--green)}
-.src a{color:var(--green)}.notsure{border-inline-start-color:var(--stamp)}.typing{color:var(--muted)}
+.progress{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.office{background:var(--soft);border-radius:8px;padding:12px 16px;border-inline-start:4px solid var(--green)}
+.mistakes{background:var(--stamp-bg);border:1px solid var(--stamp);border-radius:8px;padding:6px 18px 14px;margin-top:26px}
+.mistakes h3{color:var(--stamp)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.act{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:500}
+.act:hover{border-color:var(--green);color:var(--green)}
+.dn svg{transform:rotate(180deg)}
+.fb{margin-top:24px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+.warn{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--stamp-bg);color:var(--stamp);font-weight:600;border:1px solid var(--stamp)}
+.badge.ok{background:var(--soft);border-color:var(--green);color:var(--green)}
+.src a{color:var(--green);font-weight:500}.notsure{border-top-color:var(--stamp)}.typing{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
-.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
-footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.85rem}
-.offline{display:none;background:var(--token);color:#2b2100;text-align:center;padding:6px;font-size:.9rem}
-@media(prefers-reduced-motion:no-preference){.file{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
-.mo{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--ink);font-size:.9rem}
+.chip:hover{border-color:var(--green)}
+footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0;color:var(--muted);font-size:.82rem}
+.offline{display:none;background:var(--gold);color:#241a00;text-align:center;padding:6px;font-size:.85rem;font-weight:500}
+.mo{position:fixed;inset:0;background:rgba(8,20,14,.65);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;backdrop-filter:blur(3px)}
 .mo[hidden]{display:none}
-.mbox{background:var(--card);color:var(--ink);border:2px solid var(--green);border-radius:14px;padding:26px 24px;max-width:380px;width:100%;text-align:center}
-.pulse{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--stamp);color:#fff;font-size:2.2rem;display:flex;align-items:center;justify-content:center}
-.mbox h2{margin:0 0 6px;font-size:1.3rem}
-#mt{min-height:3.2em;margin:0 0 16px;color:var(--muted);font-size:1rem;word-break:break-word}
+.mbox{background:var(--card);color:var(--ink);border-radius:16px;padding:30px 26px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pulse{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--stamp);color:#fff;display:grid;place-items:center}
+.mbox h2{margin:0 0 6px;font-size:1.15rem}
+#mt{min-height:3.2em;margin:0 0 18px;color:var(--muted);word-break:break-word}
 .mbtn{display:flex;gap:10px;justify-content:center}
-.mbtn button{font:inherit;border-radius:6px;padding:8px 18px;border:2px solid var(--green)}
-#mdone{background:var(--green);color:var(--green-ink);font-weight:700}
-#mcancel{background:none;color:var(--ink)}
-@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.2s ease-out infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(179,38,30,.55)}100%{box-shadow:0 0 0 26px rgba(179,38,30,0)}}}
-@media print{.mo{display:none!important}}
-@media print{header,.ask,.grid,.actions,.fb,footer,.offline,.chips{display:none!important}.file{border:0}}
+.mbtn button{border-radius:8px;padding:9px 22px;border:1px solid var(--green);font-weight:600}
+#mdone{background:var(--green);color:var(--green-ink)}#mcancel{background:none;color:var(--ink);border-color:var(--line)}
+@media(prefers-reduced-motion:no-preference){.file{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}.pulse{animation:pl 1.3s ease-out infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(168,35,27,.5)}100%{box-shadow:0 0 0 26px rgba(168,35,27,0)}}}
+@media(max-width:520px){.ask{flex-wrap:wrap}.ask input{flex-basis:100%}.go{flex:1;padding:12px}.mic{width:48px;height:46px}.file{padding:20px 16px}}
+@media print{header,.hero,.grid,.sec,.actions,.fb,footer,.offline,.chips,.mo{display:none!important}.file{border:0;box-shadow:none}}
 </style>
 </head>
 <body dir="ltr">
-<div class="offline" id="off">You are offline. Saved answers may still open.</div>
+<div class="offline" id="off"></div>
 <header><div class="wrap">
-  <div class="brand"><span class="token">SR</span><span>Sarkari Rehnuma</span></div>
+  <div class="brand"><span class="mark">SR</span><span class="bn"><b>Sarkari Rehnuma</b><small id="tag">Citizen paperwork guide</small></span></div>
   <div class="langs" role="group" aria-label="Language">
     <button data-l="auto" aria-pressed="true">Auto</button>
     <button data-l="ur" aria-pressed="false" style="font-family:var(--ur)">اردو</button>
     <button data-l="en" aria-pressed="false">English</button>
   </div>
 </div></header>
-<main class="wrap">
+<section class="hero"><div class="wrap">
   <h1 id="h1"></h1><p class="sub" id="sub"></p>
   <form class="ask" id="f">
     <input id="q" autocomplete="off" maxlength="500" aria-label="Your question">
-    <button type="button" class="mic" id="mic" hidden aria-label="Speak">🎤</button>
+    <button type="button" class="mic" id="mic" hidden aria-label="Speak"></button>
     <button class="go" id="go"></button>
   </form>
+  <ul class="trust" id="trust"></ul>
+</div></section>
+<main class="wrap">
+  <h2 class="sec" id="popt"></h2>
   <div class="grid" id="grid"></div>
   <section id="out" aria-live="polite"></section>
 </main>
 <div class="mo" id="mo" hidden role="dialog" aria-modal="true" aria-labelledby="ms">
-  <div class="mbox"><div class="pulse" aria-hidden="true">🎤</div>
+  <div class="mbox"><div class="pulse" id="pulseic" aria-hidden="true"></div>
     <h2 id="ms"></h2><p id="mt" aria-live="polite"></p>
     <div class="mbtn"><button type="button" id="mdone"></button><button type="button" id="mcancel"></button></div></div>
 </div>
@@ -112,21 +131,41 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 
 <script>
 const UI={
- en:{h1:"What do you need to get made?",sub:"Type or speak in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.",ph:"mujhe domicile banwana hai",go:"Ask",
+ en:{tag:"Citizen paperwork guide",pop:"Services",trust:["Curated, source-linked answers","Urdu, Roman Urdu and English","Free and works offline"],h1:"How can we help with your paperwork?",sub:"Type or speak in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.",ph:"mujhe domicile banwana hai",go:"Ask",
   docs:"Documents to take",office:"Where to go",steps:"Steps",mist:"Mistakes to avoid",fee:"Fee",src:"Sources",
   done:(a,b)=>`${a} of ${b} ready`,ver:"Not yet verified by our team",verok:d=>`Verified ${d}`,wait:"Looking this up…",
   err:"Could not reach the server. Check your internet and try again.",many:"Too many questions. Please wait a minute.",try:"Did you mean one of these?",
-  listen:"🔊 Listen",stop:"⏹ Stop",share:"WhatsApp",print:"🖨 Print",map:"📍 Find office",helpful:"Was this helpful?",thanks:"Thank you!",
+  listen:"Listen",stop:"Stop",share:"WhatsApp",print:"Print",map:"Find office",helpful:"Was this helpful?",thanks:"Thank you!",
   foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service.",offline:"You are offline. Saved answers may still open.",
-  listening:"Microphone is on. Listening…",speak:"Speak now",done:"Done",cancel:"Cancel",denied:"Microphone is blocked. Allow it in your browser’s address bar and try again.",nospeech:"I could not hear anything. Please try again.",micerr:"Voice input did not work. Please type your question."},
- ur:{h1:"آپ کو کیا بنوانا ہے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں یا بولیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
+  listening:"Microphone is on. Listening…",speak:"Speak now",mdone:"Done",cancel:"Cancel",denied:"Microphone is blocked. Allow it in your browser’s address bar and try again.",nospeech:"I could not hear anything. Please try again.",micerr:"Voice input did not work. Please type your question."},
+ ur:{tag:"شہری دستاویزات کی رہنمائی",pop:"خدمات",trust:["منتخب اور ماخذ سے جڑے جوابات","اردو، رومن اردو اور انگریزی","مفت اور آف لائن بھی کارآمد"],h1:"آپ کی دستاویزات میں کیا مدد چاہیے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں یا بولیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
   docs:"ساتھ لے جانے والی دستاویزات",office:"کہاں جانا ہے",steps:"مراحل",mist:"عام غلطیاں",fee:"فیس",src:"ذرائع",
   done:(a,b)=>`${b} میں سے ${a} تیار`,ver:"ہماری ٹیم نے ابھی تصدیق نہیں کی",verok:d=>`تصدیق شدہ: ${d}`,wait:"تلاش جاری ہے…",
   err:"سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",many:"بہت زیادہ سوالات۔ ایک منٹ انتظار کریں۔",try:"کیا آپ کا مطلب یہ تھا؟",
-  listen:"🔊 سنیں",stop:"⏹ بند",share:"واٹس ایپ",print:"🖨 پرنٹ",map:"📍 دفتر تلاش کریں",helpful:"کیا یہ مفید تھا؟",thanks:"شکریہ!",
+  listen:"سنیں",stop:"بند",share:"واٹس ایپ",print:"پرنٹ",map:"دفتر تلاش کریں",helpful:"کیا یہ مفید تھا؟",thanks:"شکریہ!",
   foot:"جوابات صرف منتخب اور ماخذ سے جڑے علمی ذخیرے سے آتے ہیں۔ یہ سرکاری سروس نہیں ہے۔",offline:"آپ آف لائن ہیں۔ محفوظ جوابات شاید کھل جائیں۔",
-  listening:"مائیک چالو ہے۔ سن رہا ہوں…",speak:"اب بولیں",done:"مکمل",cancel:"منسوخ",denied:"مائیک بلاک ہے۔ براؤزر کی ایڈریس بار میں اجازت دیں اور دوبارہ کوشش کریں۔",nospeech:"کچھ سنائی نہیں دیا۔ دوبارہ کوشش کریں۔",micerr:"آواز سے سوال نہیں ہو سکا۔ براہِ کرم لکھ کر پوچھیں۔"}
+  listening:"مائیک چالو ہے۔ سن رہا ہوں…",speak:"اب بولیں",mdone:"مکمل",cancel:"منسوخ",denied:"مائیک بلاک ہے۔ براؤزر کی ایڈریس بار میں اجازت دیں اور دوبارہ کوشش کریں۔",nospeech:"کچھ سنائی نہیں دیا۔ دوبارہ کوشش کریں۔",micerr:"آواز سے سوال نہیں ہو سکا۔ براہِ کرم لکھ کر پوچھیں۔"}
 };
+const P={
+ mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+ vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ up:'<path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ idc:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 10h5M13 14h5M5 16.5c.6-1.6 4.4-1.6 6 0"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+ sync:'<path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7L21 16"/><path d="M16 16h5v5"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+ car:'<path d="M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1 7.8 7.8 7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'};
+const SVC={cnic_first_time:"idc",bform:"users",cnic_marriage_update:"edit",domicile:"home",birth_certificate:"file",cnic_renewal:"sync",passport:"book",driving_licence:"car",marriage_certificate:"heart"};
+const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 let pref="auto",cur="en",last=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -134,12 +173,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
 
 async function loadServices(){
   try{const r=await fetch("/api/services?lang="+cur);const s=await r.json();
-    $("grid").innerHTML=s.map(x=>`<button type="button" class="svc" data-id="${esc(x.id)}"><span class="ic">${x.icon}</span><span>${esc(x.title)}</span></button>`).join("");
+    $("grid").innerHTML=s.map(x=>`<button type="button" class="svc" data-id="${esc(x.id)}"><span class="ic">${I(SVC[x.id]||"file",22)}</span><span>${esc(x.title)}</span></button>`).join("");
   }catch{}
 }
 function applyLang(l){
   cur=l;const t=UI[l];document.body.dir=l==="ur"?"rtl":"ltr";document.documentElement.lang=l;
-  $("h1").textContent=t.h1;$("sub").textContent=t.sub;$("q").placeholder=t.ph;$("go").textContent=t.go;$("foot").textContent=t.foot;$("off").textContent=t.offline;
+  $("h1").textContent=t.h1;$("tag").textContent=t.tag;$("popt").textContent=t.pop;$("trust").innerHTML=t.trust.map(x=>`<li>${I("check",16)}${x}</li>`).join("");$("sub").textContent=t.sub;$("q").placeholder=t.ph;$("go").textContent=t.go;$("foot").textContent=t.foot;$("off").textContent=t.offline;
   loadServices();
 }
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{
@@ -173,18 +212,18 @@ function show(d){
   const t=UI[d.lang],o=$("out");
   if(!d.found){
     o.innerHTML=`<div class="file notsure"><p><strong>${esc(d.message)}</strong></p><h3>${t.try}</h3><div class="chips">${
-      d.suggestions.map(s=>`<button class="chip" data-id="${esc(s.id)}">${s.icon} ${esc(s.title)}</button>`).join("")}</div></div>`;
+      d.suggestions.map(s=>`<button class="chip" data-id="${esc(s.id)}">${esc(s.title)}</button>`).join("")}</div></div>`;
     o.querySelectorAll(".chip").forEach(c=>c.onclick=()=>openService(c.dataset.id));return;}
   const a=d.answer,n=a.documents.length,key="chk:"+a.service_id,saved=store.get(key)||[];
   const map=a.map_query?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.map_query)}`:null;
   o.innerHTML=`<article class="file">
-    <h2>${a.icon} ${esc(a.title)}</h2>
+    <h2>${esc(a.title)}</h2>
     <span class="badge ${a.verified?"ok":""}">${a.verified?t.verok(esc(a.last_verified)):t.ver}</span>
     <div class="actions">
-      <button class="act" id="lis">${t.listen}</button>
-      <a class="act" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(plain(a,t))}">💬 ${t.share}</a>
-      <button class="act" onclick="print()">${t.print}</button>
-      ${map?`<a class="act" target="_blank" rel="noopener" href="${map}">${t.map}</a>`:""}
+      <button class="act" id="lis">${I("vol",16)}<span>${t.listen}</span></button>
+      <a class="act" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(plain(a,t))}">${I("chat",16)}<span>${t.share}</span></a>
+      <button class="act" onclick="print()">${I("print",16)}<span>${t.print}</span></button>
+      ${map?`<a class="act" target="_blank" rel="noopener" href="${map}">${I("pin",16)}<span>${t.map}</span></a>`:""}
     </div>
     <h3>${t.office}</h3><div class="office">${esc(a.office)}</div>
     <h3>${t.docs}</h3>
@@ -194,20 +233,21 @@ function show(d){
     <div class="mistakes"><h3>${t.mist}</h3><ul>${a.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     <h3>${t.fee}</h3><p style="margin:0">${esc(a.fee_note)}</p>
     <h3>${t.src}</h3><ul class="src">${a.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ul>
-    <div class="fb" id="fb">${t.helpful}<button class="act" data-v="1">👍</button><button class="act" data-v="0">👎</button></div>
+    <div class="fb" id="fb">${t.helpful}<button class="act" data-v="1" aria-label="Yes">${I("up",16)}</button><button class="act dn" data-v="0" aria-label="No">${I("up",16)}</button></div>
     <p class="warn">${esc(a.disclaimer)}</p></article>`;
   const upd=()=>{const on=[...o.querySelectorAll(".checklist input:checked")].map(c=>+c.dataset.i);
     store.set(key,on);$("prog").textContent=t.done(on.length,n);$("bar").style.width=(100*on.length/n)+"%";};
   o.querySelectorAll(".checklist input").forEach(c=>c.onchange=upd);upd();
   $("fb").onclick=async e=>{const v=e.target.dataset?.v;if(v===undefined)return;
     fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:a.service_id,helpful:v==="1"})}).catch(()=>{});
-    $("fb").textContent=t.thanks;};
+    $("fb").innerHTML=I("check",16)+" "+t.thanks;};
   const lis=$("lis");
+  const setL=(on)=>lis.innerHTML=I(on?"stop":"vol",16)+"<span>"+(on?t.stop:t.listen)+"</span>";
   if(!("speechSynthesis" in window))lis.hidden=true;
   else lis.onclick=()=>{
-    if(speechSynthesis.speaking){speechSynthesis.cancel();lis.textContent=t.listen;return;}
+    if(speechSynthesis.speaking){speechSynthesis.cancel();setL(false);return;}
     const u=new SpeechSynthesisUtterance(plain(a,t));u.lang=d.lang==="ur"?"ur-PK":"en-IN";
-    u.onend=()=>lis.textContent=t.listen;lis.textContent=t.stop;speechSynthesis.speak(u);};
+    u.onend=()=>setL(false);setL(true);speechSynthesis.speak(u);};
 }
 /* voice input (Web Speech API, free, built into Chrome/Edge/Android) */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -218,7 +258,7 @@ if(SR){
   const start=()=>{
     const t=UI[cur];speechSynthesis&&speechSynthesis.cancel();
     heard="";cancelled=false;failed=false;
-    $("mdone").textContent=t.done;$("mcancel").textContent=t.cancel;
+    $("mdone").textContent=t.mdone;$("mcancel").textContent=t.cancel;
     ms.textContent=t.listening;mt.textContent=t.speak;ov.hidden=false;mic.classList.add("on");$("mdone").focus();
     rec=new SR();rec.lang=cur==="ur"?"ur-PK":"en-PK";rec.interimResults=true;
     rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(" ");mt.textContent=heard;};
@@ -231,12 +271,13 @@ if(SR){
       if(!cancelled&&heard.trim()){$("q").value=heard.trim();ask(heard.trim());}};
     try{rec.start();}catch{failed=true;ms.textContent=t.micerr;setTimeout(close,3000);}
   };
-  mic.hidden=false;
+  mic.innerHTML=I("mic",22);mic.hidden=false;
   mic.onclick=()=>rec?rec.stop():start();
   $("mdone").onclick=()=>rec&&rec.stop();
   $("mcancel").onclick=()=>{cancelled=true;if(rec)rec.abort();else close();};
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)$("mcancel").click();});
 }
+$("pulseic").innerHTML=I("mic",38);
 applyLang("en");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script>

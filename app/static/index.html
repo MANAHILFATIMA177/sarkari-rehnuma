@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sarkari Rehnuma | سرکاری رہنما</title>
-<meta name="description" content="Ask in Urdu, Roman Urdu or English. Get documents, steps and the right office for CNIC, B-Form, domicile and birth certificate.">
+<meta name="description" content="Ask in Urdu, Roman Urdu or English. Get documents, steps and the right office for CNIC, B-Form, domicile, passport and more.">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -12,11 +16,10 @@
 :root{--ink:#15251e;--muted:#4d5f56;--paper:#f3f5f2;--card:#fff;--line:#c9d3cc;--green:#0b5d3b;--green-ink:#fff;--stamp:#b3261e;--stamp-bg:#fdf0ee;--token:#f0b429;
 --font:"Atkinson Hyperlegible",system-ui,sans-serif;--ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif}
 @media(prefers-color-scheme:dark){:root{--ink:#e8f0ec;--muted:#a3b5ac;--paper:#0f1814;--card:#16241d;--line:#2c4137;--green:#4fc08d;--green-ink:#06231a;--stamp:#ff8a80;--stamp-bg:#2a1715}}
-*{box-sizing:border-box}
-html{background:var(--paper)}
+*{box-sizing:border-box}html{background:var(--paper)}
 body{margin:0;font:18px/1.55 var(--font);color:var(--ink);min-height:100vh}
 body[dir=rtl]{font-family:var(--ur);line-height:2.1}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
 header{border-bottom:2px solid var(--green)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
 .brand{font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:10px}
@@ -24,127 +27,180 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;paddi
 .langs{display:flex;border:1.5px solid var(--green);border-radius:6px;overflow:hidden}
 .langs button{background:none;border:0;color:var(--ink);padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--green);color:var(--green-ink)}
-h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.2;margin:36px 0 8px;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.2;margin:34px 0 8px;letter-spacing:-.01em}
 body[dir=rtl] h1{line-height:1.8}
 .sub{color:var(--muted);margin:0 0 22px}
 .ask{display:flex;gap:8px}
 .ask input{flex:1;min-width:0;font:inherit;padding:14px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
-.ask button,.chip{font:inherit;cursor:pointer}
-.ask button{background:var(--green);color:var(--green-ink);border:0;border-radius:6px;padding:0 22px;font-weight:700}
+button{font:inherit;cursor:pointer}
+.ask .go{background:var(--green);color:var(--green-ink);border:0;border-radius:6px;padding:0 22px;font-weight:700}
+.mic{background:var(--card);border:2px solid var(--ink);border-radius:6px;width:54px;font-size:1.3rem;color:var(--ink)}
+.mic.on{background:var(--stamp);color:#fff;border-color:var(--stamp)}
 :focus-visible{outline:3px solid var(--token);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
-.chip:hover{border-color:var(--green)}
-#out{margin:28px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:18px 0 0}
+.svc{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;text-align:start;color:var(--ink);display:flex;gap:10px;align-items:center;line-height:1.3}
+.svc:hover{border-color:var(--green)}.svc .ic{font-size:1.6rem}.svc span:last-child{font-size:.95rem}
+#out{margin:26px 0 60px}
 .file{background:var(--card);border:1.5px solid var(--line);border-inline-start:8px solid var(--green);border-radius:6px;padding:20px 22px}
 .file h2{margin:0 0 4px;font-size:1.5rem}
 .file h3{font-size:1rem;margin:22px 0 6px;color:var(--green)}
-.file ul,.file ol{margin:0;padding-inline-start:22px}
-.file li{margin:4px 0}
+.file ul,.file ol{margin:0;padding-inline-start:22px}.file li{margin:4px 0}
 .checklist{list-style:none;padding:0!important}
 .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
 .checklist input{width:22px;height:22px;margin-top:5px;accent-color:var(--green);flex:none}
 .checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
 .progress{color:var(--muted);font-size:.9rem;margin:4px 0 0}
 .office{background:var(--paper);border-radius:4px;padding:10px 14px}
 .mistakes{background:var(--stamp-bg);border:2px solid var(--stamp);border-radius:4px;padding:10px 16px 12px;margin-top:22px}
 .mistakes h3{color:var(--stamp);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.act{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.act:hover{border-color:var(--green)}
+.fb{margin-top:18px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
 .warn{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.95rem}
 .badge{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:3px;border:1.5px solid var(--stamp);color:var(--stamp);margin-top:6px}
 .badge.ok{border-color:var(--green);color:var(--green)}
-.src a{color:var(--green)}
-.notsure{border-inline-start-color:var(--stamp)}
-.typing{color:var(--muted)}
+.src a{color:var(--green)}.notsure{border-inline-start-color:var(--stamp)}.typing{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.85rem}
+.offline{display:none;background:var(--token);color:#2b2100;text-align:center;padding:6px;font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){.file{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
+@media print{header,.ask,.grid,.actions,.fb,footer,.offline,.chips{display:none!important}.file{border:0}}
 </style>
 </head>
 <body dir="ltr">
+<div class="offline" id="off">You are offline. Saved answers may still open.</div>
 <header><div class="wrap">
-  <div class="brand"><span class="token">SR</span><span id="brand">Sarkari Rehnuma</span></div>
+  <div class="brand"><span class="token">SR</span><span>Sarkari Rehnuma</span></div>
   <div class="langs" role="group" aria-label="Language">
     <button data-l="auto" aria-pressed="true">Auto</button>
     <button data-l="ur" aria-pressed="false" style="font-family:var(--ur)">اردو</button>
     <button data-l="en" aria-pressed="false">English</button>
   </div>
 </div></header>
-
 <main class="wrap">
-  <h1 id="h1">What do you need to get made?</h1>
-  <p class="sub" id="sub">Type in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.</p>
+  <h1 id="h1"></h1><p class="sub" id="sub"></p>
   <form class="ask" id="f">
-    <input id="q" autocomplete="off" maxlength="500" aria-label="Your question" placeholder="mujhe domicile banwana hai">
-    <button id="go">Ask</button>
+    <input id="q" autocomplete="off" maxlength="500" aria-label="Your question">
+    <button type="button" class="mic" id="mic" hidden aria-label="Speak">🎤</button>
+    <button class="go" id="go"></button>
   </form>
-  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
   <section id="out" aria-live="polite"></section>
 </main>
-<footer><div class="wrap" id="foot">Answers come only from a curated, source-linked knowledge base. Not an official government service.</div></footer>
+<footer><div class="wrap" id="foot"></div></footer>
 
 <script>
 const UI={
- en:{h1:"What do you need to get made?",sub:"Type in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.",ph:"mujhe domicile banwana hai",go:"Ask",
+ en:{h1:"What do you need to get made?",sub:"Type or speak in Urdu, Roman Urdu or English. For example: “mujhe domicile banwana hai”.",ph:"mujhe domicile banwana hai",go:"Ask",
   docs:"Documents to take",office:"Where to go",steps:"Steps",mist:"Mistakes to avoid",fee:"Fee",src:"Sources",
   done:(a,b)=>`${a} of ${b} ready`,ver:"Not yet verified by our team",verok:d=>`Verified ${d}`,wait:"Looking this up…",
-  err:"Could not reach the server. Check your internet and try again.",try:"Try one of these:",
-  foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service."},
- ur:{h1:"آپ کو کیا بنوانا ہے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
+  err:"Could not reach the server. Check your internet and try again.",many:"Too many questions. Please wait a minute.",try:"Did you mean one of these?",
+  listen:"🔊 Listen",stop:"⏹ Stop",share:"WhatsApp",print:"🖨 Print",map:"📍 Find office",helpful:"Was this helpful?",thanks:"Thank you!",
+  foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service.",offline:"You are offline. Saved answers may still open."},
+ ur:{h1:"آپ کو کیا بنوانا ہے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں یا بولیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
   docs:"ساتھ لے جانے والی دستاویزات",office:"کہاں جانا ہے",steps:"مراحل",mist:"عام غلطیاں",fee:"فیس",src:"ذرائع",
   done:(a,b)=>`${b} میں سے ${a} تیار`,ver:"ہماری ٹیم نے ابھی تصدیق نہیں کی",verok:d=>`تصدیق شدہ: ${d}`,wait:"تلاش جاری ہے…",
-  err:"سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",try:"ان میں سے کوئی آزمائیں:",
-  foot:"جوابات صرف منتخب اور ماخذ سے جڑے علمی ذخیرے سے آتے ہیں۔ یہ سرکاری سروس نہیں ہے۔"}
+  err:"سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",many:"بہت زیادہ سوالات۔ ایک منٹ انتظار کریں۔",try:"کیا آپ کا مطلب یہ تھا؟",
+  listen:"🔊 سنیں",stop:"⏹ بند",share:"واٹس ایپ",print:"🖨 پرنٹ",map:"📍 دفتر تلاش کریں",helpful:"کیا یہ مفید تھا؟",thanks:"شکریہ!",
+  foot:"جوابات صرف منتخب اور ماخذ سے جڑے علمی ذخیرے سے آتے ہیں۔ یہ سرکاری سروس نہیں ہے۔",offline:"آپ آف لائن ہیں۔ محفوظ جوابات شاید کھل جائیں۔"}
 };
-let pref="auto",cur="en";
+let pref="auto",cur="en",last=null;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const CHIPS={en:[["CNIC","how to get my first CNIC"],["B-Form","B-Form for my child"],["Domicile","mujhe domicile banwana hai"],["Birth certificate","birth certificate"]],
- ur:[["شناختی کارڈ","شناختی کارڈ بنوانا ہے"],["ب فارم","بچے کا ب فارم"],["ڈومیسائل","ڈومیسائل بنوانا ہے"],["برتھ سرٹیفکیٹ","برتھ سرٹیفکیٹ"]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
+async function loadServices(){
+  try{const r=await fetch("/api/services?lang="+cur);const s=await r.json();
+    $("grid").innerHTML=s.map(x=>`<button type="button" class="svc" data-id="${esc(x.id)}"><span class="ic">${x.icon}</span><span>${esc(x.title)}</span></button>`).join("");
+  }catch{}
+}
 function applyLang(l){
   cur=l;const t=UI[l];document.body.dir=l==="ur"?"rtl":"ltr";document.documentElement.lang=l;
-  $("h1").textContent=t.h1;$("sub").textContent=t.sub;$("q").placeholder=t.ph;$("go").textContent=t.go;$("foot").textContent=t.foot;
-  $("chips").innerHTML=CHIPS[l].map(([a,b])=>`<button type="button" class="chip" data-q="${esc(b)}">${esc(a)}</button>`).join("");
+  $("h1").textContent=t.h1;$("sub").textContent=t.sub;$("q").placeholder=t.ph;$("go").textContent=t.go;$("foot").textContent=t.foot;$("off").textContent=t.offline;
+  loadServices();
 }
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{
   pref=b.dataset.l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  applyLang(pref==="auto"?"en":pref);});
-$("chips").onclick=e=>{const q=e.target.dataset?.q;if(q){$("q").value=q;ask(q);}};
+  applyLang(pref==="auto"?cur:pref);if(last&&last.found)show(last);});
+$("grid").onclick=e=>{const b=e.target.closest(".svc");if(b)openService(b.dataset.id);};
 $("f").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(q)ask(q);};
+addEventListener("online",()=>$("off").style.display="none");
+addEventListener("offline",()=>$("off").style.display="block");
 
-async function ask(q){
+async function call(url,opt){
   $("out").innerHTML=`<p class="typing">${UI[cur].wait}</p>`;
-  try{
-    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:q,lang:pref==="auto"?null:pref})});
-    if(!r.ok)throw 0;const d=await r.json();
-    if(pref==="auto"&&d.lang!==cur)applyLang(d.lang);
-    render(d);
-  }catch{$("out").innerHTML=`<div class="file notsure"><p>${UI[cur].err}</p></div>`;}
+  try{const r=await fetch(url,opt);
+    if(r.status===429){$("out").innerHTML=`<div class="file notsure"><p>${UI[cur].many}</p></div>`;return null;}
+    if(!r.ok)throw 0;return await r.json();
+  }catch{$("out").innerHTML=`<div class="file notsure"><p>${UI[cur].err}</p></div>`;return null;}
 }
-
-function render(d){
+async function ask(q){
+  const d=await call("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,lang:pref==="auto"?null:pref})});
+  if(!d)return;if(pref==="auto"&&d.lang!==cur)applyLang(d.lang);last=d;show(d);
+}
+async function openService(id){
+  const a=await call(`/api/services/${id}?lang=${cur}`);if(!a)return;
+  last={found:true,lang:cur,answer:a};show(last);$("out").scrollIntoView({behavior:"smooth"});
+}
+function plain(a,t){
+  return [a.title,"",t.office+": "+a.office,"",t.docs+":",...a.documents.map(x=>"- "+x),"",t.steps+":",...a.steps.map((x,i)=>`${i+1}. ${x}`),"",t.mist+":",...a.mistakes.map(x=>"- "+x),"",a.disclaimer,"","Sarkari Rehnuma"].join("\n");
+}
+function show(d){
+  speechSynthesis&&speechSynthesis.cancel();
   const t=UI[d.lang],o=$("out");
   if(!d.found){
     o.innerHTML=`<div class="file notsure"><p><strong>${esc(d.message)}</strong></p><h3>${t.try}</h3><div class="chips">${
-      d.suggestions.map(s=>`<button class="chip" data-q="${esc(s.title)}">${esc(s.title)}</button>`).join("")}</div></div>`;
-    o.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("q").value=c.dataset.q;ask(c.dataset.q)});return;}
-  const a=d.answer,n=a.documents.length;
+      d.suggestions.map(s=>`<button class="chip" data-id="${esc(s.id)}">${s.icon} ${esc(s.title)}</button>`).join("")}</div></div>`;
+    o.querySelectorAll(".chip").forEach(c=>c.onclick=()=>openService(c.dataset.id));return;}
+  const a=d.answer,n=a.documents.length,key="chk:"+a.service_id,saved=store.get(key)||[];
+  const map=a.map_query?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.map_query)}`:null;
   o.innerHTML=`<article class="file">
-    <h2>${esc(a.title)}</h2>
+    <h2>${a.icon} ${esc(a.title)}</h2>
     <span class="badge ${a.verified?"ok":""}">${a.verified?t.verok(esc(a.last_verified)):t.ver}</span>
+    <div class="actions">
+      <button class="act" id="lis">${t.listen}</button>
+      <a class="act" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(plain(a,t))}">💬 ${t.share}</a>
+      <button class="act" onclick="print()">${t.print}</button>
+      ${map?`<a class="act" target="_blank" rel="noopener" href="${map}">${t.map}</a>`:""}
+    </div>
     <h3>${t.office}</h3><div class="office">${esc(a.office)}</div>
     <h3>${t.docs}</h3>
-    <ul class="checklist">${a.documents.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${esc(x)}</span></label></li>`).join("")}</ul>
-    <p class="progress" id="prog">${t.done(0,n)}</p>
+    <ul class="checklist">${a.documents.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${saved.includes(i)?"checked":""}><span>${esc(x)}</span></label></li>`).join("")}</ul>
+    <div class="bar"><i id="bar"></i></div><p class="progress" id="prog"></p>
     <h3>${t.steps}</h3><ol>${a.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
     <div class="mistakes"><h3>${t.mist}</h3><ul>${a.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     <h3>${t.fee}</h3><p style="margin:0">${esc(a.fee_note)}</p>
     <h3>${t.src}</h3><ul class="src">${a.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ul>
+    <div class="fb" id="fb">${t.helpful}<button class="act" data-v="1">👍</button><button class="act" data-v="0">👎</button></div>
     <p class="warn">${esc(a.disclaimer)}</p></article>`;
-  o.querySelectorAll(".checklist input").forEach(c=>c.onchange=()=>{
-    $("prog").textContent=t.done(o.querySelectorAll(".checklist input:checked").length,n);});
+  const upd=()=>{const on=[...o.querySelectorAll(".checklist input:checked")].map(c=>+c.dataset.i);
+    store.set(key,on);$("prog").textContent=t.done(on.length,n);$("bar").style.width=(100*on.length/n)+"%";};
+  o.querySelectorAll(".checklist input").forEach(c=>c.onchange=upd);upd();
+  $("fb").onclick=async e=>{const v=e.target.dataset?.v;if(v===undefined)return;
+    fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:a.service_id,helpful:v==="1"})}).catch(()=>{});
+    $("fb").textContent=t.thanks;};
+  const lis=$("lis");
+  if(!("speechSynthesis" in window))lis.hidden=true;
+  else lis.onclick=()=>{
+    if(speechSynthesis.speaking){speechSynthesis.cancel();lis.textContent=t.listen;return;}
+    const u=new SpeechSynthesisUtterance(plain(a,t));u.lang=d.lang==="ur"?"ur-PK":"en-IN";
+    u.onend=()=>lis.textContent=t.listen;lis.textContent=t.stop;speechSynthesis.speak(u);};
 }
+/* voice input (Web Speech API, free, built into Chrome/Edge/Android) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const mic=$("mic");mic.hidden=false;let rec=null;
+  mic.onclick=()=>{
+    if(rec){rec.stop();return;}
+    rec=new SR();rec.lang=cur==="ur"?"ur-PK":"en-PK";rec.interimResults=false;
+    rec.onresult=e=>{$("q").value=e.results[0][0].transcript;ask($("q").value);};
+    rec.onend=()=>{rec=null;mic.classList.remove("on");};rec.onerror=()=>{};
+    mic.classList.add("on");rec.start();};}
 applyLang("en");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script>
 </body>
 </html>

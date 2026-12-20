@@ -68,6 +68,18 @@ button{font:inherit;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.85rem}
 .offline{display:none;background:var(--token);color:#2b2100;text-align:center;padding:6px;font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){.file{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.mo[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border:2px solid var(--green);border-radius:14px;padding:26px 24px;max-width:380px;width:100%;text-align:center}
+.pulse{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--stamp);color:#fff;font-size:2.2rem;display:flex;align-items:center;justify-content:center}
+.mbox h2{margin:0 0 6px;font-size:1.3rem}
+#mt{min-height:3.2em;margin:0 0 16px;color:var(--muted);font-size:1rem;word-break:break-word}
+.mbtn{display:flex;gap:10px;justify-content:center}
+.mbtn button{font:inherit;border-radius:6px;padding:8px 18px;border:2px solid var(--green)}
+#mdone{background:var(--green);color:var(--green-ink);font-weight:700}
+#mcancel{background:none;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.2s ease-out infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(179,38,30,.55)}100%{box-shadow:0 0 0 26px rgba(179,38,30,0)}}}
+@media print{.mo{display:none!important}}
 @media print{header,.ask,.grid,.actions,.fb,footer,.offline,.chips{display:none!important}.file{border:0}}
 </style>
 </head>
@@ -91,6 +103,11 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
   <div class="grid" id="grid"></div>
   <section id="out" aria-live="polite"></section>
 </main>
+<div class="mo" id="mo" hidden role="dialog" aria-modal="true" aria-labelledby="ms">
+  <div class="mbox"><div class="pulse" aria-hidden="true">🎤</div>
+    <h2 id="ms"></h2><p id="mt" aria-live="polite"></p>
+    <div class="mbtn"><button type="button" id="mdone"></button><button type="button" id="mcancel"></button></div></div>
+</div>
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script>
@@ -100,13 +117,15 @@ const UI={
   done:(a,b)=>`${a} of ${b} ready`,ver:"Not yet verified by our team",verok:d=>`Verified ${d}`,wait:"Looking this up…",
   err:"Could not reach the server. Check your internet and try again.",many:"Too many questions. Please wait a minute.",try:"Did you mean one of these?",
   listen:"🔊 Listen",stop:"⏹ Stop",share:"WhatsApp",print:"🖨 Print",map:"📍 Find office",helpful:"Was this helpful?",thanks:"Thank you!",
-  foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service.",offline:"You are offline. Saved answers may still open."},
+  foot:"Answers come only from a curated, source-linked knowledge base. Not an official government service.",offline:"You are offline. Saved answers may still open.",
+  listening:"Microphone is on. Listening…",speak:"Speak now",done:"Done",cancel:"Cancel",denied:"Microphone is blocked. Allow it in your browser’s address bar and try again.",nospeech:"I could not hear anything. Please try again.",micerr:"Voice input did not work. Please type your question."},
  ur:{h1:"آپ کو کیا بنوانا ہے؟",sub:"اردو، رومن اردو یا انگریزی میں لکھیں یا بولیں۔ مثلاً: “mujhe domicile banwana hai”۔",ph:"مجھے ڈومیسائل بنوانا ہے",go:"پوچھیں",
   docs:"ساتھ لے جانے والی دستاویزات",office:"کہاں جانا ہے",steps:"مراحل",mist:"عام غلطیاں",fee:"فیس",src:"ذرائع",
   done:(a,b)=>`${b} میں سے ${a} تیار`,ver:"ہماری ٹیم نے ابھی تصدیق نہیں کی",verok:d=>`تصدیق شدہ: ${d}`,wait:"تلاش جاری ہے…",
   err:"سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",many:"بہت زیادہ سوالات۔ ایک منٹ انتظار کریں۔",try:"کیا آپ کا مطلب یہ تھا؟",
   listen:"🔊 سنیں",stop:"⏹ بند",share:"واٹس ایپ",print:"🖨 پرنٹ",map:"📍 دفتر تلاش کریں",helpful:"کیا یہ مفید تھا؟",thanks:"شکریہ!",
-  foot:"جوابات صرف منتخب اور ماخذ سے جڑے علمی ذخیرے سے آتے ہیں۔ یہ سرکاری سروس نہیں ہے۔",offline:"آپ آف لائن ہیں۔ محفوظ جوابات شاید کھل جائیں۔"}
+  foot:"جوابات صرف منتخب اور ماخذ سے جڑے علمی ذخیرے سے آتے ہیں۔ یہ سرکاری سروس نہیں ہے۔",offline:"آپ آف لائن ہیں۔ محفوظ جوابات شاید کھل جائیں۔",
+  listening:"مائیک چالو ہے۔ سن رہا ہوں…",speak:"اب بولیں",done:"مکمل",cancel:"منسوخ",denied:"مائیک بلاک ہے۔ براؤزر کی ایڈریس بار میں اجازت دیں اور دوبارہ کوشش کریں۔",nospeech:"کچھ سنائی نہیں دیا۔ دوبارہ کوشش کریں۔",micerr:"آواز سے سوال نہیں ہو سکا۔ براہِ کرم لکھ کر پوچھیں۔"}
 };
 let pref="auto",cur="en",last=null;
 const $=id=>document.getElementById(id);
@@ -192,13 +211,32 @@ function show(d){
 }
 /* voice input (Web Speech API, free, built into Chrome/Edge/Android) */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){const mic=$("mic");mic.hidden=false;let rec=null;
-  mic.onclick=()=>{
-    if(rec){rec.stop();return;}
-    rec=new SR();rec.lang=cur==="ur"?"ur-PK":"en-PK";rec.interimResults=false;
-    rec.onresult=e=>{$("q").value=e.results[0][0].transcript;ask($("q").value);};
-    rec.onend=()=>{rec=null;mic.classList.remove("on");};rec.onerror=()=>{};
-    mic.classList.add("on");rec.start();};}
+if(SR){
+  const mic=$("mic"),ov=$("mo"),ms=$("ms"),mt=$("mt");
+  let rec=null,heard="",cancelled=false,failed=false;
+  const close=()=>{ov.hidden=true;mic.classList.remove("on");mic.focus();};
+  const start=()=>{
+    const t=UI[cur];speechSynthesis&&speechSynthesis.cancel();
+    heard="";cancelled=false;failed=false;
+    $("mdone").textContent=t.done;$("mcancel").textContent=t.cancel;
+    ms.textContent=t.listening;mt.textContent=t.speak;ov.hidden=false;mic.classList.add("on");$("mdone").focus();
+    rec=new SR();rec.lang=cur==="ur"?"ur-PK":"en-PK";rec.interimResults=true;
+    rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(" ");mt.textContent=heard;};
+    rec.onerror=e=>{failed=true;
+      ms.textContent=e.error==="not-allowed"||e.error==="service-not-allowed"?t.denied:e.error==="no-speech"?t.nospeech:t.micerr;
+      mt.textContent="";setTimeout(close,3000);};
+    rec.onend=()=>{rec=null;
+      if(failed)return;
+      close();
+      if(!cancelled&&heard.trim()){$("q").value=heard.trim();ask(heard.trim());}};
+    try{rec.start();}catch{failed=true;ms.textContent=t.micerr;setTimeout(close,3000);}
+  };
+  mic.hidden=false;
+  mic.onclick=()=>rec?rec.stop():start();
+  $("mdone").onclick=()=>rec&&rec.stop();
+  $("mcancel").onclick=()=>{cancelled=true;if(rec)rec.abort();else close();};
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)$("mcancel").click();});
+}
 applyLang("en");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script>

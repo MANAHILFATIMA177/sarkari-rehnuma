@@ -91,7 +91,7 @@
    ],
    "verified": false,
    "last_verified": null,
-   "icon": "🪪",
+   "icon": "🆔",
    "map_query": "NADRA Registration Centre"
   },
   {
@@ -175,6 +175,111 @@
    "last_verified": null,
    "icon": "👶",
    "map_query": "NADRA Registration Centre"
+  },
+  {
+   "id": "cnic_marriage_update",
+   "icon": "💍",
+   "map_query": "NADRA Registration Centre",
+   "aliases": [
+    "naam change",
+    "name change",
+    "change name",
+    "change my name",
+    "naam tabdeel",
+    "naam badalna",
+    "naam theek",
+    "husband ka naam",
+    "shohar ka naam",
+    "shauhar ka naam",
+    "husband name",
+    "spouse name",
+    "father ki jagah husband",
+    "cnic pe husband",
+    "cnic par husband",
+    "cnic modification",
+    "modification",
+    "after marriage cnic",
+    "shadi ke baad cnic",
+    "shadi ke baad",
+    "شوہر کا نام",
+    "شوہر کا نام لکھوانا",
+    "نام تبدیل",
+    "نام بدلنا",
+    "شادی کے بعد",
+    "والد کی جگہ شوہر"
+   ],
+   "title": {
+    "en": "Update CNIC after marriage (add husband's name)",
+    "ur": "شادی کے بعد شناختی کارڈ میں تبدیلی (شوہر کا نام)"
+   },
+   "office": {
+    "en": "NADRA Registration Centre. Ask for CNIC modification / update of marital status and spouse name.",
+    "ur": "نادرا رجسٹریشن سینٹر۔ وہاں شناختی کارڈ میں ترمیم / ازدواجی حیثیت اور شریکِ حیات کے نام کی تبدیلی کا کہیں۔"
+   },
+   "documents": {
+    "en": [
+     "Your original CNIC",
+     "Nikah Nama, or the NADRA Marriage Registration Certificate (MRC)",
+     "Original CNIC of your husband (and photocopy)",
+     "You must attend in person for fingerprints and photo",
+     "NADRA may ask for more documents depending on your case"
+    ],
+    "ur": [
+     "آپ کا اصل شناختی کارڈ",
+     "نکاح نامہ، یا نادرا کا میرج رجسٹریشن سرٹیفکیٹ (ایم آر سی)",
+     "شوہر کا اصل شناختی کارڈ (اور فوٹو کاپی)",
+     "انگلیوں کے نشانات اور تصویر کے لیے خود جانا ضروری ہے",
+     "آپ کی صورت کے مطابق نادرا مزید دستاویزات مانگ سکتا ہے"
+    ]
+   },
+   "steps": {
+    "en": [
+     "Make sure your Nikah Nama is registered with the Union Council. Get the NADRA MRC if the centre asks for it.",
+     "Collect the documents above with photocopies.",
+     "Visit a NADRA Registration Centre and ask for CNIC modification for marital status and spouse name.",
+     "Submit the documents and give fingerprints and photo.",
+     "Pay the fee and keep the receipt or tracking ID.",
+     "Collect the updated card or track it online, then check the name and spouse details on it."
+    ],
+    "ur": [
+     "یقینی بنائیں کہ آپ کا نکاح نامہ یونین کونسل میں رجسٹرڈ ہے۔ اگر سینٹر مانگے تو نادرا سے ایم آر سی بنوائیں۔",
+     "اوپر دی گئی دستاویزات فوٹو کاپیوں سمیت جمع کریں۔",
+     "نادرا رجسٹریشن سینٹر جائیں اور ازدواجی حیثیت اور شریکِ حیات کے نام کی ترمیم کا کہیں۔",
+     "دستاویزات جمع کروائیں اور انگلیوں کے نشانات اور تصویر دیں۔",
+     "فیس ادا کریں اور رسید یا ٹریکنگ آئی ڈی رکھیں۔",
+     "نیا کارڈ وصول کریں یا آن لائن ٹریک کریں، پھر اس پر نام اور شریکِ حیات کی تفصیل دیکھ لیں۔"
+    ]
+   },
+   "mistakes": {
+    "en": [
+     "Nikah Nama not registered with the Union Council.",
+     "Names or dates that differ between the Nikah Nama and the CNICs.",
+     "Going without your husband's original CNIC.",
+     "Not checking the spelling on the form before submitting."
+    ],
+    "ur": [
+     "نکاح نامہ کا یونین کونسل میں رجسٹر نہ ہونا۔",
+     "نکاح نامہ اور شناختی کارڈ میں نام یا تاریخوں کا مختلف ہونا۔",
+     "شوہر کے اصل شناختی کارڈ کے بغیر چلے جانا۔",
+     "جمع کروانے سے پہلے فارم پر ہجے نہ دیکھنا۔"
+    ]
+   },
+   "fee_note": {
+    "en": "Fees depend on the service speed. Check with NADRA.",
+    "ur": "فیس رفتار پر منحصر ہے۔ نادرا سے معلوم کریں۔"
+   },
+   "sources": [
+    {
+     "title": "NADRA official website",
+     "url": "https://www.nadra.gov.pk"
+    },
+    {
+     "title": "NADRA Pak-ID portal",
+     "url": "https://id.nadra.gov.pk"
+    }
+   ],
+   "verified": false,
+   "last_verified": null
   },
   {
    "id": "domicile",
@@ -355,7 +460,6 @@
     "expire",
     "expired",
     "cnic correction",
-    "correction",
     "cnic gum",
     "cnic lost",
     "lost cnic",
@@ -369,7 +473,9 @@
     "گم شدہ کارڈ",
     "شناختی کارڈ گم",
     "شناختی کارڈ کی تجدید",
-    "نام درست"
+    "نام درست",
+    "cnic correction",
+    "cnic modification"
    ],
    "title": {
     "en": "CNIC renewal, correction or replacement",
